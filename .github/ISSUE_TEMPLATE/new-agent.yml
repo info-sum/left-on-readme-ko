@@ -1,0 +1,45 @@
+name: Support another agent
+description: Your coding agent is not on the list
+labels: [new agent]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We can add an agent when its log shows **who typed each message** and **when**. Issues are public, so please do not paste a real log.
+  - type: input
+    id: agent
+    attributes:
+      label: Which agent?
+      placeholder: Name, and a link to its website
+    validations:
+      required: true
+  - type: input
+    id: folder
+    attributes:
+      label: Where does it save its sessions?
+      placeholder: ~/.example/sessions
+    validations:
+      required: true
+  - type: textarea
+    id: shape
+    attributes:
+      label: What does one record look like?
+      description: Change every message, name, and path to something made up.
+      render: json
+  - type: checkboxes
+    id: has
+    attributes:
+      label: What does the log show?
+      options:
+        - label: The time of each message
+        - label: If a person or a program wrote the message
+        - label: When the person stopped the agent
+        - label: When the person refused an action
+        - label: Every message of the past year, also from old sessions
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Can you help?
+      options:
+        - label: I can test it on my computer.
+        - label: I want to write it.

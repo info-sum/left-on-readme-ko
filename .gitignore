@@ -1,0 +1,15 @@
+node_modules/
+dist/
+dist-site/
+private/
+__pycache__/
+
+# Logs can contain private messages. Tests write their own.
+*.jsonl
+*.zst
+*.parquet
+
+.env*
+*.log
+.DS_Store
+.claude/settings.local.json

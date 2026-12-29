@@ -1,0 +1,72 @@
+.badge::before,
+.legend span::before {
+  content: '';
+  display: inline-block;
+  margin-right: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--lilac);
+  box-shadow: 0 0 12px currentColor;
+}
+
+.portrait {
+  padding-block: 24px;
+  grid-template-rows: 1fr auto;
+  row-gap: 16px;
+}
+
+.legend {
+  gap: 22px;
+  margin-top: 18px;
+}
+
+.legend span:first-child::before {
+  background: var(--gold);
+}
+
+.legend span:nth-child(2)::before {
+  background: #ff9c9e;
+}
+
+figure {
+  text-align: center;
+}
+
+figcaption {
+  margin-top: 10px;
+}
+
+.switch {
+  grid-column: 1 / -1;
+  justify-self: center;
+  border: 1px solid var(--line);
+  padding: 4px;
+  border-radius: 50px;
+}
+
+.bar {
+  margin: 24px auto;
+  gap: 16px;
+}
+
+.bar span {
+  width: 145px;
+  flex: none;
+}
+
+.bar strong {
+  min-width: 36px;
+  text-align: right;
+  font-weight: 500;
+}
+
+.bar svg {
+  background: #ffffff09;
+  border-radius: 12px;
+  fill: var(--lilac);
+}
+
+.bar:nth-child(even) svg {
+  fill: var(--gold);
+}

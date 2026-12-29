@@ -1,0 +1,83 @@
+section,
+figure,
+article,
+.chart {
+  min-width: 0;
+}
+
+.switch [aria-pressed='true'],
+article button:not(.primary):hover {
+  background: #ffffff16;
+}
+
+details p,
+article p {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.coach {
+  align-items: start;
+}
+
+.coach section:first-child {
+  position: sticky;
+  top: 32px;
+  max-width: 450px;
+}
+
+article {
+  background: linear-gradient(120deg, #ffffff08, #b9a7ff0a);
+  border-radius: 22px;
+  padding: clamp(20px, 2.3vw, 36px);
+  border: 1px solid var(--line);
+  margin: 16px 0;
+}
+
+article small,
+.actual h3 {
+  color: var(--gold);
+}
+
+article button:not(.primary) {
+  border-color: var(--line);
+  padding: 9px 14px;
+}
+
+article button.option {
+  display: block;
+  border-radius: 12px;
+  width: 100%;
+  text-align: left;
+  margin-top: 12px;
+  padding: 18px;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+article .actions {
+  margin-bottom: 0;
+}
+
+blockquote {
+  margin: 12px 0;
+  border-left: 1px solid var(--lilac);
+  padding-left: 16px;
+}
+
+blockquote sub {
+  display: block;
+  margin: 4px 0;
+}
+
+hr,
+.actual {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 24px 0;
+}
+
+.actual {
+  padding-top: 24px;
+  margin-bottom: 0;
+}

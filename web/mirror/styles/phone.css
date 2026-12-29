@@ -1,0 +1,89 @@
+@media (max-width: 800px) {
+  header {
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: 16px;
+    gap: 12px;
+  }
+
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .brand {
+    font-size: 18px;
+    gap: 4px;
+  }
+
+  .badge {
+    font-size: 11px;
+  }
+
+  main,
+  .portrait {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+    padding: 32px 0;
+    min-height: 0;
+  }
+
+  .portrait section,
+  figure,
+  .replay section {
+    text-align: center;
+  }
+
+  .legend,
+  .switch {
+    justify-content: center;
+  }
+
+  .switch {
+    align-self: center;
+  }
+
+  .switch button {
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+
+  h1 {
+    font-size: clamp(38px, 9.8vw, 60px);
+    margin: 16px 0;
+  }
+
+  p {
+    margin-inline: auto;
+    font-size: 15px;
+  }
+
+  .primary {
+    margin-top: 20px;
+  }
+
+  .coach section:first-child {
+    position: static;
+    max-width: none;
+  }
+
+  .coach p {
+    max-width: none;
+  }
+
+  .bar span {
+    width: 108px;
+  }
+
+  footer {
+    flex-direction: column;
+    font-size: 12px;
+  }
+
+  footer summary {
+    text-align: left;
+  }
+}

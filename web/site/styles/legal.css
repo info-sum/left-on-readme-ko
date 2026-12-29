@@ -1,0 +1,30 @@
+@import './base.css';
+
+.plain {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 3rem clamp(1.125rem, 4vw, 2rem) 5rem;
+}
+
+.plain > * + * {
+  margin-top: 1rem;
+}
+
+.plain h1 {
+  font-size: clamp(2.4rem, 7vw, 3.75rem);
+  line-height: 1;
+  margin-top: 2rem;
+}
+
+.plain h2 {
+  font: 700 1.45rem / 1.2 var(--text);
+  margin-top: 2.5rem;
+}
+
+.plain ul {
+  padding-left: 1.25rem;
+}
+
+.plain li + li {
+  margin-top: 0.4rem;
+}

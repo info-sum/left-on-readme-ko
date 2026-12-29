@@ -1,0 +1,219 @@
+.bill {
+  --room: #7cc6c3;
+  --ink: #0e3136;
+  --deep: #0e3136;
+  --words: #0e3136;
+  --mine: #0e3136;
+  --on-mine: #fff;
+  --quiet: #3b5a5e;
+  --hot: #0e3136;
+  --pale: #4c8d8f;
+  --fill: #e4f2f1;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow-y: auto;
+  background: var(--room);
+  color: var(--ink);
+}
+
+.bill > header,
+.desk {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+
+.bill > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.5rem;
+  padding-block: 1.1rem;
+}
+
+.bill .leave {
+  border: 0;
+  background: none;
+  padding: 0.4rem 0;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  border: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.pick label {
+  padding: 0.4rem 0.95rem;
+  border-radius: 2rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pick input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pick label:has(:checked) {
+  background: var(--ink);
+  color: #fff;
+}
+
+.pick label:has(:focus-visible) {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+
+.desk {
+  display: grid;
+  grid-template-columns: minmax(0, 23rem) minmax(0, 1fr);
+  gap: 2rem clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+  padding-bottom: 5rem;
+}
+
+.counter {
+  position: sticky;
+  top: 1rem;
+}
+
+.counter .buttons {
+  margin-top: 1.4rem;
+}
+
+.counter .buttons button {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.counter .buttons .quiet {
+  background: none;
+  color: var(--ink);
+}
+
+.counter .note {
+  margin-top: 0.7rem;
+  color: var(--ink);
+}
+
+.details {
+  display: grid;
+  gap: 2.75rem;
+  min-width: 0;
+}
+
+.details h2 {
+  font: 900 2.1rem / 1 var(--display);
+  margin-bottom: 0.9rem;
+}
+
+.details h2 ~ p + p {
+  margin-top: 0.7rem;
+}
+
+.details p {
+  max-width: 38rem;
+}
+
+.details .command {
+  margin-top: 0.7rem;
+}
+
+.tips,
+.chats {
+  display: grid;
+  gap: 1.6rem;
+}
+
+.details h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.25rem;
+}
+
+.chats h3 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+}
+
+.crew {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.2rem;
+  margin: 1rem 0 1.1rem;
+}
+
+.crew canvas {
+  width: 4.2rem;
+  height: auto;
+}
+
+.facts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.22rem;
+}
+
+.facts dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+}
+
+.names {
+  columns: 16rem;
+}
+
+.months {
+  display: flex;
+  align-items: end;
+  gap: 0.5rem;
+  height: 13rem;
+}
+
+.months li {
+  flex: 1;
+  max-width: 6rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.months i {
+  display: block;
+  min-height: 3px;
+  background: var(--ink);
+  border-radius: 0.5rem 0.5rem 0 0;
+}
+
+.months li {
+  font-size: clamp(0.75rem, 2.4vw, 1rem);
+}
+
+@media (max-width: 52rem) {
+  .desk {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+  }
+
+  .counter {
+    position: static;
+    width: min(100%, 24rem);
+    margin-inline: auto;
+  }
+}

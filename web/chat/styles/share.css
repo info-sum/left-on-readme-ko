@@ -1,0 +1,57 @@
+.cover:focus-visible {
+  outline-offset: 5px;
+}
+
+.versus canvas {
+  width: 100%;
+  max-width: 22rem;
+  height: auto;
+  border-radius: calc(var(--round) * 0.8);
+}
+
+.offer {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 1.4rem;
+  align-items: center;
+}
+
+.offer h3 {
+  font: 900 1.6rem / 1.05 var(--display);
+  margin-bottom: 0.55rem;
+}
+
+.offer .buttons {
+  margin-top: 0.9rem;
+}
+
+.cover {
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: calc(var(--round) * 0.8);
+  overflow: hidden;
+  box-shadow:
+    0 0 0 3px var(--bubble),
+    0 0 0 6px var(--hot);
+}
+
+.cover canvas {
+  width: 100%;
+  height: auto;
+}
+
+.offer .note:empty {
+  display: none;
+}
+
+.offer .note {
+  margin-top: 0.6rem;
+}
+
+@media (max-width: 52rem) {
+  .offer {
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 1.1rem;
+  }
+}

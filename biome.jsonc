@@ -1,0 +1,65 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "files": {
+    "includes": [
+      "**",
+      "!**/dist",
+      "!**/dist-site",
+      "!private",
+      "!web/drawing/logo-path.ts",
+      "!docs",
+      "!launch/public",
+      "!launch/src/facts.json"
+    ]
+  },
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "formatter": {
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "semicolons": "asNeeded",
+      "arrowParentheses": "always"
+    }
+  },
+  "linter": {
+    "rules": {
+      "preset": "recommended",
+      "style": {
+        "useSingleVarDeclarator": "error",
+        "noNestedTernary": "error",
+        // TypeScript checks each index, and we often know that an item exists.
+        "noNonNullAssertion": "off",
+        "noDescendingSpecificity": "off"
+      },
+      "complexity": {
+        "noExcessiveCognitiveComplexity": {
+          "level": "error",
+          "options": { "maxAllowedComplexity": 15 }
+        },
+        // We use it only to turn all motion off.
+        "noImportantStyles": "off"
+      },
+      "a11y": {
+        // No page has a form, so no button can submit one.
+        "useButtonType": "off",
+        // It asks for a fieldset around each group of buttons. A named group is as good.
+        "useSemanticElements": "off",
+        // It takes a canvas for something that can have the focus.
+        "noAriaHiddenOnFocusable": "off"
+      }
+    }
+  },
+  "css": {
+    "formatter": {
+      "quoteStyle": "single"
+    }
+  }
+}

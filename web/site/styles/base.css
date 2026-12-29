@@ -1,0 +1,75 @@
+/* Shared by the home page and the legal pages. */
+:root {
+  color-scheme: light;
+  --yellow: #ffd84f;
+  --ink: #2a1238;
+  --text: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --display: 'Readme Squish', system-ui, sans-serif;
+  --mono: ui-monospace, Menlo, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  /* 16px up to a laptop, 22px on a very wide screen. Everything else is in rem. */
+  font-size: clamp(100%, 0.5rem + 0.55vw, 137.5%);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--yellow);
+  color: var(--ink);
+  font: 400 1.125rem / 1.5 var(--text);
+  overflow-wrap: break-word;
+}
+
+h1,
+h2 {
+  font: 900 clamp(2rem, 4.4vw, 3.25rem) / 1 var(--display);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.92em;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.wide {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.125rem, 4vw, 2.5rem);
+}
+
+.lead {
+  max-width: 36rem;
+  font-size: 1.25rem;
+}
+
+.small {
+  font-size: 1rem;
+}

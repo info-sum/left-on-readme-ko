@@ -1,0 +1,54 @@
+name: A number looks wrong
+description: The app shows something that you do not believe
+labels: [wrong number]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. This is the most useful report that we can get.
+
+        **Issues are public. Please do not paste private messages, names of projects, or log files.** A made-up example with the same shape is enough.
+  - type: input
+    id: number
+    attributes:
+      label: Which number?
+      description: Where it is in the app, and what it says.
+      placeholder: "Your year, longest streak: 48 days"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect, and why?
+      placeholder: I took a day off on 3 May, so the streak should end there.
+    validations:
+      required: true
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Which agent?
+      multiple: true
+      options: [Claude Code, Codex, OpenCode, Gemini CLI, Copilot CLI, Grok Build, I do not know]
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: From `npx left-on-readme --version`, `node --version`, and your agent.
+      placeholder: left-on-readme 1.0.0, Node.js 24, Codex (its version), macOS
+    validations:
+      required: true
+  - type: textarea
+    id: shape
+    attributes:
+      label: The shape of the log, if you looked
+      description: Change every message, name, and path to something made up before you paste a line here.
+      render: json
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Before you send it
+      options:
+        - label: There are no private messages, names of projects, or secrets in this issue.
+          required: true

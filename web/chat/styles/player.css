@@ -1,0 +1,233 @@
+.player {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  padding: 1.5rem;
+  background: none;
+  color: #f4f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  font-family: var(--font);
+}
+
+.player::backdrop {
+  background: #121216;
+  transition: opacity 260ms ease;
+}
+
+.phone {
+  position: relative;
+  flex: none;
+  height: min(calc(100dvh - 3rem), 52rem);
+  aspect-ratio: 9 / 16;
+  border-radius: 1.6rem;
+  overflow: hidden;
+}
+
+.phone canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.bars {
+  position: absolute;
+  inset: 0.8rem 0.9rem auto;
+  display: flex;
+  gap: 0.3rem;
+  color: #fff;
+}
+
+.bars b {
+  flex: 1;
+  height: 0.22rem;
+  border-radius: 0.2rem;
+  overflow: hidden;
+  background: rgb(0 0 0 / 0.42);
+  outline: 1px solid rgb(255 255 255 / 0.4);
+}
+
+.bars i {
+  display: block;
+  height: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.tap {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 34%;
+  border: 0;
+  background: none;
+}
+
+.tap.next {
+  left: 34%;
+  width: 66%;
+}
+
+.tap:active:not(:disabled) {
+  transform: none;
+}
+
+.tap:focus-visible {
+  outline: none;
+}
+
+.tap::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0.8rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-top: -1.25rem;
+  border-radius: 50%;
+  background:
+    #17171a
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.5 6l6 6-6 6'/%3E%3C/svg%3E")
+    center / 1.5rem no-repeat;
+  box-shadow: 0 0 0 3px #fff;
+  opacity: 0;
+}
+
+.tap.previous::after {
+  right: auto;
+  left: 0.8rem;
+  rotate: 180deg;
+}
+
+.tap:focus-visible::after {
+  opacity: 1;
+}
+
+.pause {
+  position: absolute;
+  z-index: 1;
+  top: 1.6rem;
+  right: 0.8rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(23 23 26 / 0.55);
+  color: #fff;
+}
+
+.pause svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.pause:focus-visible {
+  background: #17171a;
+  outline: 3px solid #fff;
+  outline-offset: 0;
+}
+
+.side {
+  width: min(21rem, 100%);
+}
+
+.side > * + * {
+  margin-top: 0.9rem;
+}
+
+.side h2 {
+  font: 900 2rem / 1.05 var(--display);
+}
+
+.side .buttons {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.side .buttons :is(a, button) {
+  padding: 0.7rem 1.2rem;
+  border-color: #f4f4f6;
+  background: #f4f4f6;
+  color: #17171a;
+}
+
+.side .buttons .quiet {
+  background: none;
+  color: #f4f4f6;
+  border-color: #86868f;
+}
+
+.side .note {
+  color: #c3c3cb;
+  min-height: 1.4em;
+}
+
+.close {
+  border: 0;
+  background: none;
+  padding: 0.3rem 0;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+@starting-style {
+  .player::backdrop {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 52rem) {
+  .player {
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 0.75rem 1rem;
+    justify-content: flex-start;
+    overflow-y: auto;
+  }
+
+  .phone {
+    height: auto;
+    width: min(100%, calc((100dvh - 14.75rem) * 9 / 16));
+  }
+
+  .side {
+    width: 100%;
+  }
+
+  .side > * + * {
+    margin-top: 0.5rem;
+  }
+
+  .side :is(h2, p:not(.note)) {
+    display: none;
+  }
+
+  .side .buttons {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .side .buttons :is(a, button) {
+    padding: 0.5rem 0.9rem;
+    font-size: 0.98rem;
+  }
+
+  .side .note,
+  .side .close {
+    text-align: center;
+  }
+
+  .close {
+    display: block;
+    margin-inline: auto;
+  }
+}

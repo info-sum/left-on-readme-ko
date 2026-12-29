@@ -1,0 +1,50 @@
+@import '../../ui/fonts.css';
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+main {
+  position: relative;
+  width: 1200px;
+  height: 630px;
+  overflow: hidden;
+  padding: 46px 56px;
+  background: #ffd84f;
+  color: #2a1238;
+  font: 500 32px / 1.35 system-ui;
+}
+
+h1 {
+  width: 1000px;
+  font:
+    900 118px / 0.95 'Readme Squish',
+    sans-serif;
+}
+
+.code {
+  width: fit-content;
+  margin-top: 36px;
+  padding: 16px 32px;
+  border-radius: 18px;
+  background: #2a1238;
+  color: #fff;
+  font:
+    600 29px / 1.2 ui-monospace,
+    Menlo,
+    monospace;
+}
+
+.faces {
+  position: absolute;
+  bottom: 10px;
+  right: 36px;
+  display: flex;
+}
+
+.buddy {
+  width: 200px;
+  margin-right: -4px;
+  overflow: visible;
+}

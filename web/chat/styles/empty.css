@@ -1,0 +1,16 @@
+.empty {
+  height: 100dvh;
+  overflow-y: auto;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+  --room: #a9d6ef;
+}
+
+.empty h1 {
+  font: 900 2.6rem / 1.02 var(--display);
+}
+
+.empty > * + * {
+  margin-top: 1.1rem;
+}

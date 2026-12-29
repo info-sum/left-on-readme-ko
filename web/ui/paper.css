@@ -1,0 +1,87 @@
+.paper {
+  --tooth: 0.75rem;
+  padding: 2.4rem 1.6rem 2.3rem;
+  background: #fff;
+  mask:
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--tooth) 51%
+    repeat-x,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--tooth)
+    51% repeat-x;
+  font-variant-numeric: tabular-nums;
+  transform-origin: 50% 0;
+}
+
+.paper :is(h1, h3) {
+  font: 900 3.4rem / 0.95 var(--display);
+  text-align: center;
+}
+
+.paper :is(h1, h3):focus {
+  outline: none;
+}
+
+.paper .dates {
+  margin-top: 0.4rem;
+  text-align: center;
+}
+
+.paper dl {
+  margin-top: 1.1rem;
+  padding-top: 0.9rem;
+  border-top: 2px dashed var(--ink);
+}
+
+.paper dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.22rem;
+}
+
+.paper dt small {
+  display: block;
+  font-size: 0.85rem;
+}
+
+.paper dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+}
+
+.paper .total {
+  margin-top: 1.1rem;
+  padding-top: 1.2rem;
+  border-top: 2px dashed var(--ink);
+  text-align: center;
+}
+
+.paper .total b {
+  display: block;
+  margin-bottom: 0.45rem;
+  font: 900 5.6rem / 0.9 var(--display);
+}
+
+.paper .total [data-long='true'] {
+  font-size: 4.2rem;
+}
+
+.paper .thanks {
+  margin-top: 1.3rem;
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .paper {
+    animation: print 900ms steps(14, end) backwards;
+  }
+
+  @keyframes print {
+    from {
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      clip-path: inset(0 0 -2rem 0);
+    }
+  }
+}

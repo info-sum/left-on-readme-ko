@@ -1,0 +1,163 @@
+:root {
+  color-scheme: light;
+  --out: cubic-bezier(0.23, 1, 0.32, 1);
+  --font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --display: 'Readme Squish', system-ui, sans-serif;
+  --bg: var(--room);
+  --fg: var(--ink);
+  --soft: color-mix(in srgb, var(--ink) 82%, var(--room));
+  --side: color-mix(in srgb, var(--room) 84%, var(--ink));
+  --pick: color-mix(in srgb, var(--room) 45%, #fff);
+  --pick-ink: var(--deep);
+  --bubble: #fff;
+  --words: var(--deep);
+  --quiet: color-mix(in srgb, var(--deep) 76%, #fff);
+  --fill: color-mix(in srgb, var(--room) 24%, #fff);
+  --me: var(--mine);
+  --me-ink: var(--on-mine);
+  --hot: color-mix(in srgb, var(--deep) 88%, var(--room));
+  --pale: color-mix(in srgb, var(--words) 52%, #fff);
+  --chip-ink: var(--ink);
+  --chip-line: var(--ink);
+  --round: 1.35rem;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font: 450 1.0625rem / 1.42 var(--font);
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: 1.4rem;
+}
+
+h3 {
+  font-size: 1.0625rem;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+ul,
+ol {
+  list-style: none;
+  padding: 0;
+}
+
+canvas {
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+  transition:
+    transform 140ms var(--out),
+    background-color 160ms ease,
+    color 160ms ease,
+    opacity 160ms ease;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+h2:focus {
+  outline: none;
+}
+
+/* Only for a screen reader. */
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: fixed;
+  z-index: 9;
+  top: 0.6rem;
+  left: 0.6rem;
+  padding: 0.6rem 1.1rem;
+  border: 0;
+  border-radius: 2rem;
+  background: var(--me);
+  color: var(--me-ink);
+  font-weight: 600;
+  transition: none;
+}
+
+.skip:not(:focus) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+[data-still] * {
+  transition: none !important;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a:hover {
+    text-decoration-thickness: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-property: opacity !important;
+    animation: none !important;
+  }
+}

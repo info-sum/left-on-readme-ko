@@ -1,0 +1,233 @@
+.year .telling {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: safe center;
+  gap: 1.4rem;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden auto;
+  scrollbar-width: none;
+  user-select: text;
+  padding: 0.25rem;
+}
+
+.year .telling h1 {
+  display: grid;
+  justify-items: start;
+  font: 700 clamp(1.35rem, 2.3vw, 2.15rem) / 1.12 var(--font);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.year .big {
+  display: block;
+  overflow: clip;
+  overflow-clip-margin: 0.06em;
+  font: 900 clamp(4.5rem, 14vw, 13rem) / 0.86 var(--display);
+  letter-spacing: 0;
+  padding: 0.07em 0 0.05em;
+  margin-left: -0.02em;
+}
+
+.year [data-size='middle'] .big {
+  font-size: clamp(3.9rem, 9.4vw, 9rem);
+}
+
+.year [data-size='long'] .big {
+  font-size: clamp(2.7rem, 6vw, 5.6rem);
+  line-height: 0.94;
+}
+
+.year .big > span {
+  display: inline-block;
+  animation: raise 760ms cubic-bezier(0.2, 0.9, 0.25, 1) 160ms both;
+}
+
+.year .line,
+.year .telling > :not(h1) {
+  animation: arrive 480ms var(--out) both;
+}
+
+.year .line:last-child {
+  animation-delay: 300ms;
+}
+
+.year .telling > .body {
+  animation-delay: 420ms;
+}
+
+.year .telling > .names {
+  animation-delay: 520ms;
+}
+
+.year .telling > .note {
+  animation-delay: 560ms;
+}
+
+@keyframes raise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+.year .body {
+  max-width: 33rem;
+  font-size: clamp(1.0625rem, 1.35vw, 1.3rem);
+}
+
+.year .body > * + * {
+  margin-top: 1rem;
+}
+
+.year .note {
+  max-width: 30rem;
+  font-size: 0.95rem;
+  color: inherit;
+  opacity: 0.86;
+}
+
+.year .veil {
+  filter: blur(0.32em);
+  user-select: none;
+}
+
+.year .eras {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.year .eras li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.year .eras i {
+  flex: none;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+}
+
+.year .eras span {
+  opacity: 0.86;
+}
+
+.year .key {
+  display: inline-block;
+  width: 0.72em;
+  height: 0.72em;
+  margin-right: 0.35em;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.year .key.pop {
+  background: var(--pop);
+}
+
+.year .keep {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.year .keep p {
+  width: 100%;
+  min-height: 1.45em;
+}
+
+.year .keep .filled {
+  background: var(--ink);
+  color: var(--ground);
+  border-color: var(--ink);
+}
+
+.year .names {
+  padding: 0.5rem 1.1rem;
+  border: 2px solid currentColor;
+  border-radius: 2rem;
+  background: none;
+}
+
+.year[data-scene='cover'] .telling {
+  display: grid;
+  grid-template-columns: auto minmax(0, 30rem);
+  justify-content: space-between;
+  align-items: end;
+  gap: 1rem 3rem;
+  padding-bottom: 1rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .year .names:hover {
+    background: var(--ink);
+    color: var(--ground);
+  }
+}
+
+@media (max-width: 52rem), (max-aspect-ratio: 1 / 1) {
+  .year .telling {
+    justify-content: flex-start;
+    gap: 0.75rem;
+    padding-top: 0.6rem;
+  }
+
+  .year .telling h1 {
+    font-size: 1.3rem;
+  }
+
+  .year .big {
+    font-size: clamp(4.2rem, 23vw, 9rem);
+  }
+
+  .year [data-size='middle'] .big {
+    font-size: clamp(3.2rem, 16.5vw, 7rem);
+  }
+
+  .year [data-size='long'] .big {
+    font-size: clamp(2.3rem, 10.5vw, 4.6rem);
+  }
+
+  .year .body {
+    font-size: 1.0625rem;
+    line-height: 1.38;
+  }
+
+  .year[data-scene='cover'] .telling {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.7rem;
+  }
+}
+
+@media (max-height: 36rem) and (min-aspect-ratio: 1 / 1) {
+  .year .big,
+  .year [data-size='middle'] .big {
+    font-size: clamp(3rem, 15vh, 5rem);
+  }
+
+  .year [data-size='long'] .big {
+    font-size: clamp(1.9rem, 9vh, 3.4rem);
+  }
+
+  .year .telling {
+    gap: 0.55rem;
+  }
+
+  .year .telling h1 {
+    font-size: 1.15rem;
+  }
+
+  .year .body {
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+}

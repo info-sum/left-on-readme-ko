@@ -1,0 +1,197 @@
+.wide h2 {
+  font: 700 1.35rem / 1.15 var(--font);
+  letter-spacing: -0.015em;
+}
+
+.wide section > * + *,
+.proof > * + *,
+.about > * + *,
+details > div > * + * {
+  margin-top: 0.7rem;
+}
+
+.about details h3 {
+  margin-top: 1.4rem;
+}
+
+.note {
+  font-size: 0.95rem;
+  color: var(--quiet);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+}
+
+.links:empty,
+.proof:empty {
+  display: none;
+}
+
+summary {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  width: fit-content;
+  max-width: 100%;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+  padding: 0.2rem 0;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.25em;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+details > div {
+  padding: 0.4rem 0 0.6rem;
+}
+
+.command {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 0.8rem;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.3rem 0.3rem 0.3rem 1rem;
+  border-radius: 1.6rem;
+  background: var(--fill);
+}
+
+.command code {
+  flex: 1 1 auto;
+  padding: 0.25rem 0;
+}
+
+.command code:last-child {
+  padding-right: 0.7rem;
+}
+
+code {
+  font:
+    0.92rem / 1.45 ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  user-select: all;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.buttons a {
+  text-align: center;
+  text-decoration: none;
+}
+
+.buttons :is(a, button),
+.command button {
+  border: 1.5px solid var(--me);
+  border-radius: 2rem;
+  padding: 0.5rem 1.1rem;
+  background: var(--me);
+  color: var(--me-ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.command button {
+  margin-left: auto;
+  padding: 0.3rem 0.95rem;
+}
+
+.buttons .quiet {
+  background: none;
+  color: inherit;
+  border-color: color-mix(in srgb, currentColor 60%, transparent);
+}
+
+.swap {
+  display: inline-grid;
+  justify-items: center;
+}
+
+.swap > * {
+  grid-area: 1 / 1;
+  transition:
+    opacity 160ms ease,
+    transform 200ms var(--out);
+}
+
+.swap > [data-on='false'] {
+  opacity: 0;
+  transform: translateY(0.35em);
+}
+
+.todo > li + li {
+  margin-top: 1.25rem;
+}
+
+.todo > li > div > * + * {
+  margin-top: 0.5rem;
+}
+
+.rules > li {
+  list-style: decimal;
+  margin-left: 1.3rem;
+  padding: 0.25rem 0;
+}
+
+.skills {
+  columns: 11rem;
+}
+
+.terminal {
+  font:
+    0.95rem / 1.7 ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+  padding: 0.7rem 1rem;
+  border-radius: calc(var(--round) * 0.7);
+  background: var(--fill);
+}
+
+.field {
+  display: block;
+  font-weight: 600;
+}
+
+.field input {
+  display: block;
+  width: 100%;
+  margin-top: 0.4rem;
+  padding: 0.6rem 0.95rem;
+  font-weight: 450;
+  border: 1.5px solid var(--quiet);
+  border-radius: calc(var(--round) * 0.7);
+  background: transparent;
+}
+
+.field input::placeholder {
+  color: var(--quiet);
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .buttons :is(a, button):hover,
+  .command button:hover {
+    opacity: 0.88;
+  }
+
+  summary:hover {
+    text-decoration-thickness: 3px;
+  }
+}

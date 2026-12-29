@@ -1,0 +1,248 @@
+.year {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+  background: var(--ground);
+  color: var(--ink);
+  font: 450 1.125rem / 1.45 var(--font);
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.year > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.year > :not(canvas, dialog) {
+  position: relative;
+}
+
+.year button {
+  font-weight: 650;
+}
+
+.year > header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 1rem clamp(1.1rem, 4vw, 3.5rem) 0;
+  font-weight: 600;
+}
+
+.year .steps {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 0.25rem;
+}
+
+.year .steps li {
+  flex: 1;
+}
+
+.year .steps button {
+  display: block;
+  width: 100%;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 0.4rem;
+}
+
+.year .steps button::before {
+  content: '';
+  display: block;
+  height: 0.3rem;
+  border-radius: 1rem;
+  background: currentColor;
+  opacity: 0.22;
+  transition:
+    opacity 200ms ease,
+    transform 160ms var(--out);
+}
+
+.year .steps [data-done='true']::before {
+  opacity: 1;
+}
+
+.year .leave {
+  padding: 0.4rem 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.year .scene {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(1.5rem, 4vw, 4.5rem);
+  min-height: 0;
+  padding: 0.75rem clamp(1.1rem, 4vw, 3.5rem);
+}
+
+.year .stage {
+  min-width: 0;
+  min-height: 0;
+}
+
+.year .keep button {
+  padding: 0.5rem 1.1rem;
+  border: 2px solid currentColor;
+  border-radius: 2rem;
+  background: none;
+}
+
+.year .spot {
+  position: absolute !important;
+  z-index: 3;
+  transform: translate(-50%, calc(-100% - 1rem));
+  width: max-content;
+  max-width: 16rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.8rem;
+  background: var(--ink);
+  color: var(--ground);
+  font-size: 0.95rem;
+  line-height: 1.3;
+  pointer-events: none;
+}
+
+.year .spot b {
+  display: block;
+}
+
+.year > footer {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem clamp(1.1rem, 4vw, 3.5rem) max(1.4rem, env(safe-area-inset-bottom));
+}
+
+.year .on {
+  min-width: 9rem;
+  padding: 0.8rem 1.7rem;
+  border: 0;
+  border-radius: 3rem;
+  background: var(--ink);
+  color: var(--ground);
+  font-size: 1.125rem;
+}
+
+.year .back {
+  display: grid;
+  place-items: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  padding: 0;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: none;
+}
+
+.year .back svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.year .back:disabled {
+  opacity: 0.25;
+}
+
+.year .hint {
+  margin-left: 0.6rem;
+  font-size: 0.95rem;
+  opacity: 0.8;
+}
+
+.year[data-scene='cover'] .scene {
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.year[data-scene='cover'] .stage {
+  grid-row: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .year .steps button:hover::before {
+    opacity: 0.6;
+    transform: scaleY(1.7);
+  }
+
+  .year .steps [data-done='true']:hover::before {
+    opacity: 1;
+  }
+
+  .year .back:not(:disabled):hover {
+    background: var(--ink);
+    color: var(--ground);
+  }
+
+  .year .on:hover {
+    opacity: 0.9;
+  }
+}
+
+@media (hover: none) {
+  .year .hint {
+    display: none;
+  }
+}
+
+@media (max-width: 52rem), (max-aspect-ratio: 1 / 1) {
+  .year .scene {
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .year .on {
+    flex: 1;
+  }
+
+  .year .hint,
+  .year .wide {
+    display: none;
+  }
+
+  .year[data-scene='next'] .scene {
+    grid-template-rows: minmax(0, 1fr) 4.5rem;
+  }
+}
+
+@media (max-height: 36rem) and (min-aspect-ratio: 1 / 1) {
+  .year > header {
+    padding-top: 0.5rem;
+  }
+
+  .year > footer {
+    padding-block: 0.3rem 0.7rem;
+  }
+
+  .year .on {
+    padding-block: 0.55rem;
+  }
+
+  .year .back {
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+}
+
+@media (max-width: 22rem) {
+  .year > header {
+    font-size: 0.9rem;
+  }
+}

@@ -1,0 +1,9 @@
+# How the Python files look: `uvx ruff format`, `uvx ruff check`.
+line-length = 100
+
+[lint]
+select = ["E", "F", "I", "B"]
+# Two lists with different lengths are normal here, such as a list and its next items.
+ignore = ["B905"]
+# The shapes in fonts/build.py are clearer as one-line functions and long rows.
+per-file-ignores = { "fonts/build.py" = ["E501", "E731", "E741"] }
