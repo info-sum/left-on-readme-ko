@@ -121,7 +121,8 @@ export function Thread(props: ThreadProps) {
               key={turn.id}
               turn={turn}
               question={questionOf(turn.id)}
-              isDemo={report.demo}
+              report={report}
+              review={review}
               isNewest={turn === newest}
               isTyping={turn === last && isWaiting && !!turn.readAt}
             />

@@ -80,8 +80,8 @@ function hoursQuestion(usage: Usage): Question {
   // Without a comparison this is the same question as the finding `hours`, so
   // only one of them is in the chat.
   const question = canCompare
-    ? { id: 'portrait', ask: 'Do I change after midnight?' }
-    : { id: 'hours', ask: 'When am I most talkative?' }
+    ? ({ id: 'portrait', ask: 'Do I change after midnight?', method: 'dayAndNight' } as const)
+    : ({ id: 'hours', ask: 'When am I most talkative?', method: 'hours' } as const)
 
   if (!numbers.count) return { ...question, bubbles: [say(NO_DATES)] }
 
@@ -218,6 +218,7 @@ const HoursAndWeeks = ({ data, numbers, canCompare }: Usage & { canCompare: bool
 const skillsQuestion = ({ numbers: { skills }, we }: Usage): Question => ({
   id: 'skills',
   ask: 'Which skills do I use most?',
+  method: 'skills',
   bubbles: [
     say(
       <>
@@ -270,6 +271,7 @@ function unusedSkillsQuestion(reviews: Review[]): Question | undefined {
   return {
     id: 'unseen',
     ask: 'Which skills never came up?',
+    method: 'unusedSkills',
     bubbles: reviews.flatMap(({ agent, setup }) =>
       setup?.installed ? [say(unusedSkills(AGENTS[agent].name, setup))] : [],
     ),
@@ -298,7 +300,7 @@ function unusedSkills(name: string, setup: NonNullable<Review['setup']>): Compon
 
 function streakQuestion({ data, numbers: { streak } }: Usage): Question {
   const { active, first, missed, longest, end, current, recent, today } = streak
-  const question = { id: 'streak', ask: 'Did I miss a day?' }
+  const question = { id: 'streak', ask: 'Did I miss a day?', method: 'streak' } as const
 
   if (!active) return { ...question, bubbles: [say(NO_DATES)] }
 
@@ -352,6 +354,7 @@ function projectsQuestion({ numbers: { count: prompts, chats, projects } }: Usag
   return {
     id: 'projects',
     ask: 'Which projects kept me busy?',
+    method: 'projects',
     bubbles: present([
       say(
         <>

@@ -5,12 +5,14 @@ import { dateRange, duration, percent, plural } from '../../../src/shared/format
 import { Bars } from '../../ui/bars.tsx'
 import { NamedAgent } from '../../ui/logos.tsx'
 import { type Bubble, type Question, say, wide } from '../bubbles.ts'
+import type { MethodId } from './methods.tsx'
 
 const ENOUGH_MESSAGES = 20
 
 export type Rank = {
   ask: string
   title: string
+  method: MethodId
   value: (review: Review) => number | undefined
   show: (review: Review) => string
   note?: (review: Review) => string
@@ -30,6 +32,7 @@ const stopsInTenChats = ({ fights, conversations }: Review) =>
 const CONVERSATIONS: Rank = {
   ask: 'Who do I use most?',
   title: 'Conversations with each agent',
+  method: 'chats',
   value: (review) => review.conversations,
   show: (review) => plural(review.conversations, 'conversation'),
   note: dateRange,
@@ -38,6 +41,7 @@ const CONVERSATIONS: Rank = {
 const FASTEST: Rank = {
   ask: 'Who answers first?',
   title: 'Who answers first',
+  method: 'waits',
   value: (review) => review.agentTimes.median,
   show: (review) => showTimes(review.agentTimes),
   isLowFirst: true,
@@ -46,6 +50,7 @@ const FASTEST: Rank = {
 const WAITING: Rank = {
   ask: 'Who do I keep waiting?',
   title: 'Who you keep waiting',
+  method: 'waits',
   value: (review) => review.you.median,
   show: (review) => showTimes(review.you),
 }
@@ -53,6 +58,7 @@ const WAITING: Rank = {
 const STOPPED: Rank = {
   ask: 'Who do I stop most?',
   title: 'Who you stop most, in 10 conversations',
+  method: 'stops',
   value: stopsInTenChats,
   show: (review) => String(stopsInTenChats(review)),
 }
@@ -60,6 +66,7 @@ const STOPPED: Rank = {
 const wordRank = (list: 'nice' | 'swear', ask: string, title: string): Rank => ({
   ask,
   title,
+  method: 'manners',
   value: (review) =>
     hasEnoughMessages(review) ? review.style.counts[list] / review.style.messages : undefined,
   show: (review) =>
@@ -74,6 +81,7 @@ const SWEARS = wordRank('swear', 'Who hears the swear words?', 'Who hears the sw
 const TOO_LONG: Rank = {
   ask: 'Whose chats got too long?',
   title: 'Whose chats got too long',
+  method: 'forgot',
   value: ({ agent, forgot }) => (AGENTS[agent].logsForgetting ? forgot.total : undefined),
   show: ({ agent, forgot }) =>
     AGENTS[agent].logsForgetting ? plural(forgot.total, 'time') : 'Not in its log',
@@ -109,6 +117,7 @@ export const compareQuestions = (reviews: Review[]): Question[] =>
       id: rank.title,
       isTopic: true,
       ask: rank.ask,
+      method: rank.method,
       bubbles: present([
         wide(<Ranking reviews={reviews} rank={rank} />),
         rank === STOPPED && refusalNote(reviews),

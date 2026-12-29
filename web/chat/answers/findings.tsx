@@ -29,7 +29,7 @@ function waitFinding(review: Review): Question {
   const { agent, you, agentTimes } = review
   const yours = you.median
   const theirs = agentTimes.median
-  const question = { id: 'wait', ask: 'Who keeps who waiting?' }
+  const question = { id: 'wait', ask: 'Who keeps who waiting?', method: 'waits' } as const
 
   if (yours === undefined || theirs === undefined) {
     return {
@@ -101,6 +101,7 @@ function silenceFinding({ silence }: Review): Question | undefined {
   return {
     id: 'silence',
     ask: 'What was my longest silence?',
+    method: 'silence',
     bubbles: [
       judge(say(`Once, you said nothing for ${duration(repliedAt - saidAt)}.`)),
       proof(
@@ -125,6 +126,7 @@ function fightsFinding(review: Review): Question {
   return {
     id: 'fights',
     ask: 'Do we fight a lot?',
+    method: 'fights',
     bubbles: [
       judge(say(fightsText(review))),
       proof(
@@ -195,6 +197,7 @@ function mannersFinding({ style: { counts, messages } }: Review): Question {
   return {
     id: 'manners',
     ask: 'Am I polite?',
+    method: 'manners',
     bubbles: [
       say(
         `I found polite words in ${plural(counts.nice, 'message')} and swear words in ${count(counts.swear)}.`,
@@ -230,6 +233,7 @@ function repeatsFinding({ style: { repeated } }: Review): Question | undefined {
   return {
     id: 'repeats',
     ask: 'Do I repeat myself?',
+    method: 'repeats',
     bubbles: [
       say(
         `Your most repeated short message appeared ${plural(most.count, 'time')}. I ignore case and punctuation.`,
@@ -257,6 +261,7 @@ function hoursFinding({ style: { hours } }: Review): Question {
   return {
     id: 'hours',
     ask: 'When do I write to you?',
+    method: 'hours',
     bubbles: [
       say(`You write to me most between ${hourName(peak)} and ${hourName(peak + 1)}.`),
       proof(
@@ -279,6 +284,7 @@ function forgotFinding({ forgot: { total, asked } }: Review): Question | undefin
   return {
     id: 'forgot',
     ask: 'Do you remember everything?',
+    method: 'forgot',
     bubbles: [
       say(`I summarized older messages ${plural(total, 'time')}.`),
       proof(

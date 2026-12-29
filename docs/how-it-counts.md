@@ -43,7 +43,7 @@ A closed question form is not a refusal. An error or a closed app is not a stop.
 ### Style (`src/metrics/style.ts`)
 
 - **Nice:** please, pls, plz, thanks, thank you, thx, ty.
-- **Swear:** wtf, ffs, stupid, idiot, crap, damn, and the usual stronger words with their endings. The list is `WORDS` in the code, and "How did you count this?" shows it.
+- **Swear:** wtf, ffs, stupid, idiot, crap, damn, and the usual stronger words with their endings. The list is `WORDS` in the code, and "How is this counted?" below the answer shows it.
 - **Confused:** "I don't understand" and its variants, "I don't get it", "I don't follow", "I'm confused", and "what do you mean", with or without the apostrophe.
 - Whole words only, and once per message per list. A word inside an address, a file name, or a name in code does not count, such as `api.example.wtf` or `release-please`. Code blocks, quoted lines, and messages of more than 2,000 characters are left out. The lists are English only.
 - **Hours:** by the time zone of the computer today.

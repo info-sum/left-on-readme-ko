@@ -1,4 +1,3 @@
-import type { ComponentChildren } from 'preact'
 import { cardFacts } from '../../src/reports/facts.ts'
 import type { Report, Review } from '../../src/reports/review.ts'
 import type { Year } from '../../src/reports/year.ts'
@@ -21,7 +20,7 @@ import { olderQuestion, whatIRead } from './answers/coverage.tsx'
 import { findingQuestions } from './answers/findings.tsx'
 import { HouseRules } from './answers/house-rules.tsx'
 import { countOpenChats, Inbox } from './answers/inbox.tsx'
-import { Methods, WhatWeRead } from './answers/methods.tsx'
+import { WhatWeRead } from './answers/methods.tsx'
 import { NextSteps } from './answers/next-steps.tsx'
 import { usageQuestions } from './answers/usage.tsx'
 import { Versus } from './answers/versus.tsx'
@@ -73,6 +72,7 @@ function agentScript(props: ScriptProps, review: Review): Question[] {
     {
       id: HELLO,
       ask: '',
+      method: 'label',
       bubbles: [
         say(`${day ? WISHES[day] : ''}${greeting}`),
         say(whatIRead(review, report.retention)),
@@ -91,6 +91,7 @@ function agentScript(props: ScriptProps, review: Review): Question[] {
       id: 'rules',
       isTopic: true,
       ask: 'What do I keep telling you?',
+      method: 'rules',
       bubbles: [wide(<HouseRules found={found} />)],
     },
     {
@@ -119,14 +120,8 @@ function agentScript(props: ScriptProps, review: Review): Question[] {
     },
     {
       id: 'about',
-      ask: 'How did you count this?',
-      bubbles: [
-        wide(
-          <About report={report}>
-            <Methods review={review} rules={found} />
-          </About>,
-        ),
-      ],
+      ask: 'What did you read?',
+      bubbles: [wide(<About report={report} />)],
     },
     {
       id: RECAP,
@@ -146,6 +141,7 @@ function groupScript({ report, day, onGo, onYear, onBill }: ScriptProps): Questi
     {
       id: HELLO,
       ask: '',
+      method: 'chats',
       bubbles: present([
         loud(`${mostUsed(reviews)}.`),
         day && say(WISHES[day].trim()),
@@ -185,6 +181,7 @@ function inboxQuestion(reviews: Review[], us: 'me' | 'us'): Question | undefined
   return {
     id: INBOX,
     ask: `What did I leave on read? (${All})`,
+    method: 'openChats',
     bubbles: [judge(say(`You ${open.join(', and you ')}.`)), wide(<Inbox reviews={reviews} />)],
   }
 }
@@ -197,6 +194,7 @@ function yearQuestion(year?: Year, onOpen?: () => void): Question | undefined {
   return {
     id: 'year',
     ask: `What about all of ${year.year}?`,
+    method: 'year',
     bubbles: present([
       say(`${plural(year.prompts, 'message')} on ${plural(year.active, 'day')}.`),
       source && say(source),
@@ -209,9 +207,9 @@ function yearQuestion(year?: Year, onOpen?: () => void): Question | undefined {
   }
 }
 
-const About = ({ report, children }: { report: Report; children?: ComponentChildren }) => (
+const About = ({ report }: { report: Report }) => (
   <div class="about">
-    {children}
+    <p>Each answer has its own “How is this counted?” below it.</p>
     <WhatWeRead report={report} />
     {report.activity && (
       <p>

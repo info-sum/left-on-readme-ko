@@ -1,4 +1,5 @@
 import type { ComponentChildren } from 'preact'
+import type { MethodId } from './answers/methods.tsx'
 
 export type Bubble = {
   kind: 'say' | 'loud' | 'wide'
@@ -10,6 +11,9 @@ export type Question = {
   id: string
   ask: string
   bubbles: Bubble[]
+
+  /** Which explanation belongs to the numbers in this answer. */
+  method?: MethodId
   isTopic?: boolean
 }
 

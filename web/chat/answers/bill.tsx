@@ -30,6 +30,7 @@ const OpenBill = ({ onOpen }: Pick<BillProps, 'onOpen'>) => (
 const priceQuestion = ({ bill: { total }, we, onOpen }: BillProps): Question => ({
   id: 'price',
   ask: we === 'I' ? 'What did you cost me?' : 'What did you all cost me?',
+  method: 'price',
   bubbles: present([
     say(
       total.priced ? (
@@ -57,6 +58,7 @@ const priceQuestion = ({ bill: { total }, we, onOpen }: BillProps): Question => 
 const crewQuestion = ({ bill: { crew, subagents, total }, we }: BillProps): Question => ({
   id: 'crew',
   ask: 'How many subagents did I use?',
+  method: 'crew',
   bubbles: present([
     say(
       <>
@@ -76,6 +78,7 @@ const crewQuestion = ({ bill: { crew, subagents, total }, we }: BillProps): Ques
 const serversQuestion = ({ bill: { servers }, we }: BillProps): Question => ({
   id: 'servers',
   ask: 'Which MCP servers do I use most?',
+  method: 'servers',
   bubbles: [
     say(
       <>

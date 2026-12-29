@@ -1,4 +1,6 @@
+import type { Report, Review } from '../../src/reports/review.ts'
 import { clock } from '../../src/shared/format.ts'
+import { HowCounted } from './answers/methods.tsx'
 import type { Question } from './bubbles.ts'
 import { Message } from './message.tsx'
 import { HELLO } from './script.tsx'
@@ -7,17 +9,18 @@ import type { Turn } from './use-conversation.ts'
 type TurnViewProps = {
   turn: Turn
   question: Question
-  isDemo?: boolean
+  report: Report
+  review?: Review
 
   /** Only the newest question says "Read" or "Sent". */
   isNewest: boolean
   isTyping: boolean
 }
 
-export const TurnView = ({ turn, question, isDemo, isNewest, isTyping }: TurnViewProps) => (
+export const TurnView = ({ turn, question, report, review, isNewest, isTyping }: TurnViewProps) => (
   <section class="turn" data-turn={turn.id}>
     {turn.id === HELLO ? (
-      <Introduction at={turn.sentAt} isDemo={isDemo} />
+      <Introduction at={turn.sentAt} isDemo={report.demo} />
     ) : (
       <div class="mine">
         <p class="me">{question.ask}</p>
@@ -28,6 +31,11 @@ export const TurnView = ({ turn, question, isDemo, isNewest, isTyping }: TurnVie
       {question.bubbles.slice(0, turn.shown).map((bubble, i) => (
         <Message key={i} bubble={bubble} />
       ))}
+      {question.method && turn.shown >= question.bubbles.length && (
+        <div class="counted">
+          <HowCounted method={question.method} report={report} review={review} />
+        </div>
+      )}
       {isTyping && (
         <p class="bubble dots" key="dots" aria-hidden="true">
           <i />

@@ -110,10 +110,13 @@ async function ask(question) {
   await sleep(ANSWER_MS)
 }
 
-/** Opens the last closed row of the newest answer. The app keeps message text behind a click. */
+/**
+ * Opens the last closed row in a message, and not the explanation below it. The app keeps message
+ * text behind a click.
+ */
 async function openLastDetails() {
   await browser.run(() => {
-    const closed = 'main[data-active=true] details:not([open]) > summary'
+    const closed = 'main[data-active=true] .bubble details:not([open]) > summary'
     ;[...document.querySelectorAll(closed)].at(-1).click()
   })
 
