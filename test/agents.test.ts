@@ -5,16 +5,15 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { expect, test } from 'vitest'
-import { ASK_AGENT } from '../src/house-rules/ask-agent.ts'
 import { readClaude } from '../src/logs/claude.ts'
 import { readCodex } from '../src/logs/codex.ts'
 import { readCopilot } from '../src/logs/copilot.ts'
-import { defaultRoots, skillFolders } from '../src/logs/folders.ts'
+import { defaultRoots } from '../src/logs/folders.ts'
 import { readGemini } from '../src/logs/gemini.ts'
 import { readGrok } from '../src/logs/grok.ts'
 import { readOpencode } from '../src/logs/opencode.ts'
 import { measureReplies } from '../src/metrics/replies.ts'
-import { AGENT_IDS, AGENTS, RULE_WRITERS } from '../src/shared/agents.ts'
+import { AGENT_IDS, AGENTS } from '../src/shared/agents.ts'
 import { decode, encode } from '../src/shared/friend-code.ts'
 import type { Session } from '../src/shared/types.ts'
 import { at, c, T0, write, x } from './helpers.ts'
@@ -472,7 +471,6 @@ test('Gemini: a ! command is not a message, also when the next message starts in
 test('folders: some variables name the parent folder', () => {
   const roots = defaultRoots({ XDG_DATA_HOME: '/x', GEMINI_CLI_HOME: '/y', COPILOT_HOME: '/z' })
   expect([roots.opencode, roots.gemini, roots.copilot]).toEqual(['/x/opencode', '/y/.gemini', '/z'])
-  expect(skillFolders({ XDG_CONFIG_HOME: '/c' }).opencode).toBe('/c/opencode/skills')
 })
 
 test('OpenCode: a database that is locked for a moment is still read', async () => {
@@ -495,9 +493,7 @@ test('OpenCode: a database that is locked for a moment is still read', async () 
   expect(await readOpencode(file)).toEqual([])
 })
 
-test('every agent works in a code, and only rule writers can be started', () => {
-  expect(Object.keys(ASK_AGENT)).toEqual(RULE_WRITERS)
-
+test('every agent works in a friend code', () => {
   for (const agent of AGENT_IDS) {
     const facts = decode(
       encode({ agent, conversations: 3, type: 'Ghost', fights: 1, forgot: 2, leftOnRead: 0 }),

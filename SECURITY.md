@@ -22,14 +22,11 @@ Nothing of its own, for the normal command. Your browser remembers which questio
 
 - If you use OpenCode, SQLite can create or update two helper files next to its database, `opencode.db-shm` and `opencode.db-wal`. The app opens the database only for reading.
 - `spinner` changes one setting, `spinnerVerbs`, in the `settings.json` of Claude Code. It saves the old value next to it.
-- `install-skill` adds one file to the skills folder of each agent. It never replaces one.
-- `rules` makes an empty temporary folder for your agent, and deletes it at the end.
 
 ## What the app sends
 
-Nothing, for the normal command. The program opens no connection to another computer and asks no DNS server. The page has a content policy that blocks network requests, and the local server only answers your own computer, at an address with a new random key for each run.
+Nothing. The program opens no connection to another computer and asks no DNS server. The page has a content policy that blocks network requests, and the local server only answers your own computer, at an address with a new random key for each run.
 
-- `rules` starts your own `claude` or `codex` command with up to 400 of your messages. It shows what it will send, and it asks first. Those messages go to the company behind that agent.
 - `npx` downloads the app from npm, so npm sees your request.
 - A link in the page opens another website only when you click it.
 

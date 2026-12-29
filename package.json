@@ -1,6 +1,6 @@
 {
   "name": "left-on-readme",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "See how you treat your coding agents, and what they cost. Reads the chats that Claude Code, Codex and others save on your computer.",
   "keywords": [
     "claude-code",

@@ -3,18 +3,15 @@ import { AGENTS } from '../../../src/shared/agents.ts'
 import { present } from '../../../src/shared/collections.ts'
 import { count, date, moment, plural } from '../../../src/shared/format.ts'
 import { type Children, More, Section } from '../../ui/blocks.tsx'
-import { Command } from '../../ui/copy-button.tsx'
-import { COMMAND } from '../../ui/project.ts'
 import { findOpenChats } from './inbox.tsx'
 import { Dialogue } from './open-chat.tsx'
 import { SkillList } from './usage.tsx'
 
-export function NextSteps({ review, hasRules }: { review: Review; hasRules: boolean }) {
+export function NextSteps({ review }: { review: Review }) {
   const { name } = AGENTS[review.agent]
 
   const steps = present([
     openChatStep(review),
-    !hasRules && review.canSuggestRules && rulesStep(review),
     review.forgot.total > 0 && shorterChatsStep(review),
     !!review.setup?.notSeen.length && skillsStep(review.setup),
   ])
@@ -57,16 +54,6 @@ function openChatStep(review: Review) {
     </Step>
   )
 }
-
-const rulesStep = ({ agent }: Review) => (
-  <Step title="Stop repeating yourself">
-    <p>
-      Ask {AGENTS[agent].name} to suggest rules for {AGENTS[agent].rulesFile}. This sends recent
-      messages to your provider and uses your plan.
-    </p>
-    <Command text={`${COMMAND} rules --with ${agent}`} />
-  </Step>
-)
 
 const shorterChatsStep = ({ agent, forgot: { total, most } }: Review) => (
   <Step title="Start new chats sooner">

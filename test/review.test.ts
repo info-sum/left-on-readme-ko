@@ -105,15 +105,6 @@ test('damaged project metadata and unsafe IDs never become resume instructions',
   expect((await chat('a-b_2')).unanswered[0]?.open).toBe('claude --resume a-b_2')
 })
 
-test('the rules suggestion needs enough eligible prompts', async () => {
-  const prompts = Array.from({ length: 19 }, (_, i) => c.human(i, 'Use simple functions'))
-  const chat = async (last: string) =>
-    both(await readClaude(write('q.jsonl', [...prompts, c.human(20, last)])))
-
-  expect((await chat('yes')).canSuggestRules).toBe(false)
-  expect((await chat('Use simple functions')).canSuggestRules).toBe(true)
-})
-
 test('a Codex fork does not count the copied messages again', async () => {
   const first = await codex('a', [
     start(0),

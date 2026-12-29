@@ -75,10 +75,9 @@ const hasView = ({ reviews }: Report, id: string): id is View =>
   id === 'all' ? reviews.length > 1 : reviews.some(({ agent }) => agent === id)
 
 function firstView(report: Report, start?: string): View | undefined {
-  const { reviews, rules, friend } = report
+  const { reviews, friend } = report
   const address = location.hash.slice(1)
   if (hasView(report, address)) return address
-  if (rules) return rules.agent
 
   const rival = friend && decode(friend)?.agent
   if (rival && hasView(report, rival)) return rival

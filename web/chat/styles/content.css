@@ -159,12 +159,6 @@ code {
   margin-top: 0.5rem;
 }
 
-.rules > li {
-  list-style: decimal;
-  margin-left: 1.3rem;
-  padding: 0.25rem 0;
-}
-
 .skills {
   columns: 11rem;
 }

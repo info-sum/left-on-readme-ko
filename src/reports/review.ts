@@ -1,6 +1,5 @@
 import { homedir } from 'node:os'
 import { basename, sep } from 'node:path'
-import { type HouseRules, MIN_MESSAGES, messagesFor } from '../house-rules/messages.ts'
 import type { Roots } from '../logs/folders.ts'
 import type { Loaded } from '../logs/load.ts'
 import { type Retention, readRetention } from '../logs/retention.ts'
@@ -39,7 +38,6 @@ export type Exchange = {
 
 export type Review = {
   agent: Agent
-  canSuggestRules: boolean
   conversations: number
   since: number
   until: number
@@ -74,8 +72,8 @@ export type Review = {
 }
 
 /**
- * One review for each agent, with the busiest agent first. `rules` and `friend` exist
- * only when the person asked for them.
+ * One review for each agent, with the busiest agent first. `friend` exists only when the person
+ * asked for a comparison.
  */
 export type Report = {
   reviews: Review[]
@@ -83,7 +81,6 @@ export type Report = {
   bill?: Bills
   year?: Year
   demo?: boolean
-  rules?: HouseRules
   friend?: string
   retention: Retention
   coverage: {
@@ -170,7 +167,6 @@ function reviewOf(agent: Agent, talks: Session[], setup: AgentSetup, now: number
 
   return {
     agent,
-    canSuggestRules: !!AGENTS[agent].rulesFile && messagesFor(talks, agent).length >= MIN_MESSAGES,
     conversations,
     since: talks.map((s) => s.events[0]!.at).reduce((a, b) => Math.min(a, b)),
     until: talks.map((s) => s.events.at(-1)!.at).reduce((a, b) => Math.max(a, b)),

@@ -1,5 +1,5 @@
 import type { Report } from '../../src/reports/review.ts'
-import { AGENT_IDS, NOT_AFFILIATED, RULE_NAMES } from '../../src/shared/agents.ts'
+import { AGENT_IDS, NOT_AFFILIATED } from '../../src/shared/agents.ts'
 import { demoWithYear } from '../demo/year.ts'
 import { Brand } from '../ui/brand.tsx'
 import { CoffeeLink, GitHubLink } from '../ui/links.tsx'
@@ -71,10 +71,6 @@ const Details = () => (
           <p>
             The report opens from your own machine, and its page can’t make network requests.
             There’s no account and no tracking.
-          </p>
-          <p>
-            One optional command, <code>rules</code>, has your own {RULE_NAMES} read recent messages
-            and suggest what to put in your rules file. It asks before it does.
           </p>
         </dd>
       </div>

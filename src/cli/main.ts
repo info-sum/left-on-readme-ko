@@ -9,8 +9,6 @@ import { yearOf } from '../reports/year.ts'
 import { ALL_NAMES } from '../shared/agents.ts'
 import { sum } from '../shared/collections.ts'
 import { readApp } from './assets.ts'
-import { writeHouseRules } from './house-rules.ts'
-import { installSkill } from './install-skill.ts'
 import { type Options, readOptions } from './options.ts'
 import { printReview } from './print-review.ts'
 import { serve } from './server.ts'
@@ -27,7 +25,6 @@ async function main() {
 
   const roots = defaultRoots()
 
-  if (options.command === 'install-skill') return installSkill()
   if (options.command === 'spinner off') return restoreLoadingLine(roots.claude)
 
   if (!options.isJson) {
@@ -64,11 +61,7 @@ async function main() {
     return changeLoadingLine(report.reviews, roots.claude, options.isAgreed)
   }
 
-  const rules =
-    options.command === 'rules' ? await writeHouseRules(loaded.sessions, options) : undefined
-  if (rules === 'refused') return
-
-  await showPage('chat', { ...report, year, rules, friend: options.friend }, options)
+  await showPage('chat', { ...report, year, friend: options.friend }, options)
 }
 
 async function showMirror({ sessions, failed }: Loaded, options: Options) {

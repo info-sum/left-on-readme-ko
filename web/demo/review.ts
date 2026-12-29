@@ -11,7 +11,6 @@ const DAY = minutes(24 * 60)
 
 export const REVIEW: Review = {
   agent: 'claude',
-  canSuggestRules: true,
   conversations: 64,
   since: at('2026-11-21T09:12'),
   until: at('2026-12-20T23:48'),

@@ -22,7 +22,14 @@ const FILM = 'public/loop.mp4'
 
 remotion('render', 'src/index.ts', 'Loop', FILM, '--crf=12', '--image-format=png')
 
-const small = 'fps=15,scale=1270:760:flags=lanczos,split[a][b]'
+/** Product Hunt shows the first picture as a still, so the GIF starts in the middle of a scene. */
+const FIRST_SECOND = 7.6
+
+const turned =
+  `split[x][y];[x]trim=start=${FIRST_SECOND},setpts=PTS-STARTPTS[end];` +
+  `[y]trim=end=${FIRST_SECOND},setpts=PTS-STARTPTS[start];[end][start]concat`
+
+const small = `${turned},fps=15,scale=1270:760:flags=lanczos,split[a][b]`
 const palette = '[a]palettegen=max_colors=80[p];[b][p]paletteuse=dither=none:diff_mode=rectangle'
 
 execFileSync('ffmpeg', [

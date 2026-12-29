@@ -1,10 +1,7 @@
 type Info = {
   name: string
 
-  /**
-   * Only for agents that can write rules without tools and without a saved session.
-   * `src/house-rules/ask-agent.ts` starts them.
-   */
+  /** The file with your own instructions, for the agents that we name in a tip. */
   rulesFile?: string
 
   /** The start of the command that opens a saved conversation. The id comes directly after it. */
@@ -127,11 +124,9 @@ export const list = (words: string[], last = 'and') =>
 
 /** The settings file of an agent, as people write it. */
 export const settingsFile = (agent: Agent) => `~/${AGENTS[agent].home}/settings.json`
-export const RULE_WRITERS = AGENT_IDS.filter((id) => AGENTS[id].rulesFile)
-export const RULE_FILES = list([...new Set(RULE_WRITERS.map((id) => AGENTS[id].rulesFile!))], 'or')
 
-export const RULE_NAMES = list(
-  RULE_WRITERS.map((id) => AGENTS[id].name),
+export const RULE_FILES = list(
+  AGENT_IDS.flatMap((id) => AGENTS[id].rulesFile ?? []),
   'or',
 )
 

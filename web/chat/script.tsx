@@ -18,7 +18,6 @@ import { billQuestions } from './answers/bill.tsx'
 import { ConversationRanking, compareQuestions, mostUsed } from './answers/compare.tsx'
 import { olderQuestion, whatIRead } from './answers/coverage.tsx'
 import { findingQuestions } from './answers/findings.tsx'
-import { HouseRules } from './answers/house-rules.tsx'
 import { countOpenChats, Inbox } from './answers/inbox.tsx'
 import { WhatWeRead } from './answers/methods.tsx'
 import { NextSteps } from './answers/next-steps.tsx'
@@ -54,9 +53,8 @@ export function scriptFor(props: ScriptProps): Question[] {
 
 function agentScript(props: ScriptProps, review: Review): Question[] {
   const { report, day, onWatch, onYear, onBill } = props
-  const { rules, friend, activity } = report
+  const { friend, activity } = report
   const facts = cardFacts(review)
-  const found = rules?.agent === review.agent ? rules : undefined
   const bill = report.bill?.agents[review.agent]
 
   const usage = [
@@ -87,17 +85,10 @@ function agentScript(props: ScriptProps, review: Review): Question[] {
     ...usage,
     ...findings.filter((question) => !isFirst(question)),
     report.reviews.length === 1 && yearQuestion(report.year, onYear),
-    found && {
-      id: 'rules',
-      isTopic: true,
-      ask: 'What do I keep telling you?',
-      method: 'rules',
-      bubbles: [wide(<HouseRules found={found} />)],
-    },
     {
       id: 'next',
       ask: 'What should I do now?',
-      bubbles: [wide(<NextSteps review={review} hasRules={!!found} />)],
+      bubbles: [wide(<NextSteps review={review} />)],
     },
     {
       id: 'friend',

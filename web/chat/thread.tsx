@@ -146,10 +146,8 @@ export function Thread(props: ThreadProps) {
   )
 }
 
-function openingFor({ rules, friend }: Report, review?: Review): string | undefined {
+function openingFor({ friend }: Report, review?: Review): string | undefined {
   if (!review) return
-  if (rules?.agent === review.agent) return 'rules'
-
   return friend ? 'friend' : undefined
 }
 

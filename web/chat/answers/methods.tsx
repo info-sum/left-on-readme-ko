@@ -241,15 +241,6 @@ const WholeYear = () => (
   </p>
 )
 
-const Rules = ({ report: { rules } }: Context) =>
-  rules && (
-    <p>
-      {AGENTS[rules.agent].name} used recent messages with at least 3 words and at most 500
-      characters. Each suggestion quotes two different messages. We ignore spacing differences.
-      {rules.dropped > 0 && ` We removed ${plural(rules.dropped, 'rule')}.`}
-    </p>
-  )
-
 const METHODS = {
   label: { title: 'Your label', Text: Label },
   chats: { title: 'Conversations', Text: Chats },
@@ -271,7 +262,6 @@ const METHODS = {
   crew: { title: 'Subagents', Text: Crew },
   servers: { title: 'MCP servers', Text: Servers },
   year: { title: 'The year', Text: WholeYear },
-  rules: { title: 'House rules', Text: Rules },
 } satisfies Record<string, Method>
 
 export type MethodId = keyof typeof METHODS
@@ -305,11 +295,7 @@ const WordList = ({ title, words }: { title: string; words: readonly string[] })
   </p>
 )
 
-export function WhatWeRead({
-  report: { coverage, rules, reviews, retention },
-}: {
-  report: Report
-}) {
+export function WhatWeRead({ report: { coverage, reviews, retention } }: { report: Report }) {
   const { files, failed, automatic, skipped, badLines } = coverage
 
   return (
@@ -336,12 +322,6 @@ export function WhatWeRead({
         </p>
       ))}
       <p>Normal chat apps, cloud sessions, and other computers are not included.</p>
-      {rules && (
-        <p>
-          For the house rules, your own {AGENTS[rules.agent].name} read{' '}
-          {plural(rules.read, 'message')} through your account.
-        </p>
-      )}
     </More>
   )
 }

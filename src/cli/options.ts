@@ -1,5 +1,4 @@
 import { parseArgs } from 'node:util'
-import { type Agent, list, RULE_NAMES, RULE_WRITERS } from '../shared/agents.ts'
 import { decode } from '../shared/friend-code.ts'
 import { VERSION } from './assets.ts'
 import { fail } from './terminal.ts'
@@ -9,30 +8,18 @@ const HELP = `Left on README: how do you treat your coding agents? Runs on your 
   npx left-on-readme                 Open the report
   npx left-on-readme bill            See your tokens, their price, your subagents and MCP servers
   npx left-on-readme mirror          Open the experimental Prompt Mirror
-  npx left-on-readme rules           Turn what you keep repeating into rules for your agent
   npx left-on-readme vs CODE         Compare yourself with a friend
   npx left-on-readme spinner         Put jokes about you in Claude Code's loading line
   npx left-on-readme spinner off     Put your old loading line back
-  npx left-on-readme install-skill   Add the skill to your coding agents
 
 Options
-  --with ${RULE_WRITERS.join('|')}   Choose the agent that writes the rules
-  --yes                 Do not ask before you start
+  --yes                 Do not ask before the spinner changes
   --year 2025           Show another year
   --json                Print only the numbers, for other programs
   --no-open             Do not open the browser
   --version, --help`
 
-const COMMANDS = [
-  'review',
-  'bill',
-  'mirror',
-  'rules',
-  'vs',
-  'spinner',
-  'spinner off',
-  'install-skill',
-] as const
+const COMMANDS = ['review', 'bill', 'mirror', 'vs', 'spinner', 'spinner off'] as const
 
 export type Command = (typeof COMMANDS)[number]
 
@@ -42,8 +29,6 @@ export type Options = {
   /** The code of a friend, for `vs`. */
   friend?: string
 
-  /** The agent that writes the rules. */
-  ruleWriter?: Agent
   year?: number
   isAgreed: boolean
   isJson: boolean
@@ -63,11 +48,6 @@ export function readOptions(): Options | undefined {
   const command = name === 'vs' && !rest.length ? 'vs' : commandFrom(positionals)
   if (!command) return fail(`Unknown command.\n\n${HELP}`)
 
-  const ruleWriter = RULE_WRITERS.find((agent) => agent === values.with)
-  if (values.with && !ruleWriter) {
-    return fail(`Rules work only with ${RULE_NAMES}. Use --with ${list(RULE_WRITERS, 'or')}.`)
-  }
-
   if (values.year && !/^20\d\d$/.test(values.year)) {
     return fail('Use a year with four digits, for example --year 2025.')
   }
@@ -75,7 +55,6 @@ export function readOptions(): Options | undefined {
   return {
     command,
     friend: command === 'vs' ? checkedCode(code) : undefined,
-    ruleWriter,
     year: values.year ? Number(values.year) : undefined,
     isAgreed: !!values.yes,
     isJson: !!values.json,
@@ -102,7 +81,6 @@ function parse() {
     return parseArgs({
       allowPositionals: true,
       options: {
-        with: { type: 'string' },
         year: { type: 'string' },
         yes: { type: 'boolean' },
         json: { type: 'boolean' },

@@ -11,7 +11,6 @@ export async function buildApp(apps) {
     writeFileSync(`dist/assets/${name}.css`, style)
   }
 
-  copyFileSync('skills/left-on-readme/SKILL.md', 'dist/assets/SKILL.md')
   copyFileSync('src/cli/start.js', 'dist/start.js')
   chmodSync('dist/start.js', 0o755)
   await bundleForNode('src/cli/main.ts', 'dist/cli.js', { APP_VERSION: JSON.stringify(VERSION) })
