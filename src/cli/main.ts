@@ -1,13 +1,11 @@
 import { isMainThread } from 'node:worker_threads'
 import { defaultRoots } from '../logs/folders.ts'
-import { answerJobs, type Loaded, loadSessions } from '../logs/load.ts'
+import { answerJobs, loadSessions } from '../logs/load.ts'
 import { promptsOf } from '../logs/typed-history.ts'
 import { billNumbers, cardFacts, yearNumbers } from '../reports/facts.ts'
-import { mirrorOf } from '../reports/mirror.ts'
 import { reportOf } from '../reports/review.ts'
 import { yearOf } from '../reports/year.ts'
 import { ALL_NAMES } from '../shared/agents.ts'
-import { sum } from '../shared/collections.ts'
 import { readApp } from './assets.ts'
 import { type Options, readOptions } from './options.ts'
 import { printReview } from './print-review.ts'
@@ -38,8 +36,6 @@ async function main() {
 
   if (!options.isJson) progressLine.clear()
 
-  if (options.command === 'mirror' && !options.isJson) return showMirror(loaded, options)
-
   const now = Date.now()
   const prompts = await promptsOf(roots, loaded.sessions, loaded.failed)
   const report = await reportOf(loaded, roots, now)
@@ -61,27 +57,11 @@ async function main() {
     return changeLoadingLine(report.reviews, roots.claude, options.isAgreed)
   }
 
-  await showPage('chat', { ...report, year, friend: options.friend }, options)
+  await showPage({ ...report, year, friend: options.friend }, options)
 }
 
-async function showMirror({ sessions, failed }: Loaded, options: Options) {
-  const mirror = mirrorOf(sessions, Date.now())
-
-  console.log(
-    `Prompt Mirror: ${mirror.count} messages in ${mirror.chats} chats. The page includes private excerpts.`,
-  )
-
-  const coverage = {
-    failed: failed.length,
-    skipped: sessions.filter((session) => session.unreadable).length,
-    badLines: sum(sessions.map((session) => session.badLines)),
-  }
-
-  await showPage('mirror', { ...mirror, ...coverage }, options)
-}
-
-async function showPage(app: 'chat' | 'mirror', data: unknown, { opensBrowser, command }: Options) {
-  const served = await serve({ ...(await readApp(app)), data })
+async function showPage(data: unknown, { opensBrowser, command }: Options) {
+  const served = await serve({ ...(await readApp()), data })
   const url = command === 'bill' ? `${served.url}#bill` : served.url
 
   console.log(`\nFull report: ${url}\nPress Ctrl+C to stop.`)

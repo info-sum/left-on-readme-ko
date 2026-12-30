@@ -10,7 +10,7 @@ const readAsset = (name: string) => readFile(new URL(`./assets/${name}`, import.
 
 export type App = { script: string; style: string }
 
-export async function readApp(name: 'chat' | 'mirror'): Promise<App> {
-  const [script, style] = await Promise.all([readAsset(`${name}.js`), readAsset(`${name}.css`)])
+export async function readApp(): Promise<App> {
+  const [script, style] = await Promise.all([readAsset('chat.js'), readAsset('chat.css')])
   return { script, style }
 }

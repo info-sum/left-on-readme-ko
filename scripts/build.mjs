@@ -4,9 +4,6 @@ import { buildSite } from './build-site.mjs'
 import { bundleForBrowser } from './bundle.mjs'
 import { DEFINE } from './project.mjs'
 
-const [chat, mirror] = await Promise.all([
-  bundleForBrowser('web/chat/main.tsx', DEFINE),
-  bundleForBrowser('web/mirror/main.tsx', DEFINE),
-])
+const app = await bundleForBrowser('web/chat/main.tsx', DEFINE)
 
-await Promise.all([buildApp({ chat, mirror }), buildSite({ chat, mirror })])
+await Promise.all([buildApp(app), buildSite(app)])

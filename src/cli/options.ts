@@ -7,7 +7,6 @@ const HELP = `Left on README: how do you treat your coding agents? Runs on your 
 
   npx left-on-readme                 Open the report
   npx left-on-readme bill            See your tokens, their price, your subagents and MCP servers
-  npx left-on-readme mirror          Open the experimental Prompt Mirror
   npx left-on-readme vs CODE         Compare yourself with a friend
   npx left-on-readme spinner         Put jokes about you in Claude Code's loading line
   npx left-on-readme spinner off     Put your old loading line back
@@ -19,7 +18,7 @@ Options
   --no-open             Do not open the browser
   --version, --help`
 
-const COMMANDS = ['review', 'bill', 'mirror', 'vs', 'spinner', 'spinner off'] as const
+const COMMANDS = ['review', 'bill', 'vs', 'spinner', 'spinner off'] as const
 
 export type Command = (typeof COMMANDS)[number]
 

@@ -1,7 +1,6 @@
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { page } from '../src/cli/page.ts'
 import { FAVICON } from '../src/shared/favicon.ts'
-import { demoMirror } from '../web/demo/mirror.ts'
 import { demoWithYear } from '../web/demo/year.ts'
 import { bundleForBrowser, loadComponent } from './bundle.mjs'
 import { AUTHOR, DEFINE, SITE } from './project.mjs'
@@ -27,7 +26,7 @@ const WITHOUT_SCRIPTS =
   '<noscript><style>.command button,#next-label{display:none}.command{padding-block:1rem;padding-right:1.25rem}</style></noscript>'
 
 /** Writes the website to dist-site/. It is only files, so every static host works. */
-export async function buildSite({ chat, mirror }) {
+export async function buildSite(app) {
   rmSync('dist-site', { recursive: true, force: true })
   mkdirSync('dist-site')
 
@@ -45,8 +44,7 @@ export async function buildSite({ chat, mirror }) {
   await writeHomePage(home)
   writeLegalPage('privacy', 'Privacy policy', legal.style)
   writeLegalPage('terms', 'Terms of use', legal.style)
-  writeDemo('demo', chat, demoWithYear(), 'Try Left on README on sample data.')
-  writeDemo('mirror', mirror, demoMirror(), 'Try the Prompt Mirror on sample data.')
+  writeDemo(app)
 }
 
 const write = (name, html) => writeFileSync(`dist-site/${name}.html`, html)
@@ -91,10 +89,14 @@ function writeLegalPage(name, title, style) {
   write(name, document(`${title}, ${NAME}`, head, text))
 }
 
-function writeDemo(name, app, data, description) {
-  const policy = { 'script-src': "'unsafe-inline'" }
-  const head = metaTags({ path: `${name}.html`, description, policy })
-  write(name, page({ ...app, data: { ...data, demo: true }, head }))
+function writeDemo(app) {
+  const head = metaTags({
+    path: 'demo.html',
+    description: 'Try Left on README on sample data.',
+    policy: { 'script-src': "'unsafe-inline'" },
+  })
+
+  write('demo', page({ ...app, data: { ...demoWithYear(), demo: true }, head }))
 }
 
 const document = (title, head, body) => `<!doctype html>

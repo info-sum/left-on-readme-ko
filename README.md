@@ -36,7 +36,6 @@ You need Node.js 22.15 or newer (23.0 to 23.7 won't work) on macOS or Linux. Win
 | `npx left-on-readme --year 2025` | Shows another year                                                               |
 | `npx left-on-readme vs CODE`     | Compares you with a friend. The code holds their numbers, so nothing is uploaded |
 | `npx left-on-readme spinner`     | Puts your numbers in Claude Code's loading line. `spinner off` undoes it         |
-| `npx left-on-readme mirror`      | An experiment about how you phrase prompts. It shows parts of your messages      |
 | `npx left-on-readme --json`      | Prints the numbers                                                               |
 
 The report opens at `left-on-readme.localhost`, which is your own computer and works for nobody else. If your browser can't find it, use `localhost` with the same number and key.

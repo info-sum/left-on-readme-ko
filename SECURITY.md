@@ -18,7 +18,7 @@ It does not read passwords, keys, or the login files of your agents. But your me
 
 ## What the app writes
 
-Nothing of its own, for the normal command. Your browser remembers which questions you opened, until you close the tab. The `mirror` page also remembers which suggestions you saved or dismissed.
+Nothing of its own, for the normal command. Your browser remembers which questions you opened, until you close the tab.
 
 - If you use OpenCode, SQLite can create or update two helper files next to its database, `opencode.db-shm` and `opencode.db-wal`. The app opens the database only for reading.
 - `spinner` changes one setting, `spinnerVerbs`, in the `settings.json` of Claude Code. It saves the old value next to it.

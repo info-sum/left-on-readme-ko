@@ -34,12 +34,10 @@ const KNOWN: [pattern: RegExp, rule: string][] = [
   ],
 ]
 
-export const KNOWN_RULES = new Set(KNOWN.map(([, rule]) => rule))
-
 const POLITE = /^(?:please|pls|can you|could you)\s+/i
 
 /** The rule that a sentence asks for, when it is one of the known requests. */
-export const ruleFor = (sentence: string) =>
+const ruleFor = (sentence: string) =>
   KNOWN.find(([pattern]) => pattern.test(sentence.replace(POLITE, '')))?.[1]
 
 const ORDER =

@@ -11,9 +11,9 @@ const SHOWN_WEEKS = 8
 const SHOWN_DAYS = 84
 
 type WhenFilter = (at: number) => boolean
-export type Lengths = { count: number; median: number }
+type Lengths = { count: number; median: number }
 
-export const lengthsOf = (words: number[]): Lengths => ({
+const lengthsOf = (words: number[]): Lengths => ({
   count: words.length,
   median: median(words),
 })
