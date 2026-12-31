@@ -43,6 +43,16 @@ left-on-readme-ko
 한국어판은 npm 레지스트리가 아닌 이 GitHub 저장소에서 받습니다. `--allow-git=root`는 해당 명령에서 직접 지정한 Git 패키지를 허용하는 npm 옵션입니다. 전역 설정을 바꾸거나 관리자 권한을 요청하지 않습니다. npm 11에서는 `npx -y info-sum/left-on-readme-ko`도 됩니다. `npx left-on-readme`는 영문 원본입니다. Windows 네이티브 환경은 지원하지 않습니다.
 
 <details>
+<summary>Git이 없거나 Git으로 설치할 수 없는 경우</summary>
+
+아래 명령은 GitHub에서 소스 압축본을 직접 받아 포함된 실행 파일을 설치합니다. 설치 후 `left-on-readme-ko`를 실행하세요.
+
+```sh
+npm install -g --allow-remote=root https://codeload.github.com/info-sum/left-on-readme-ko/tar.gz/refs/heads/main
+```
+</details>
+
+<details>
 <summary>소스에서 직접 빌드하기</summary>
 
 ```sh
@@ -62,7 +72,7 @@ node dist/start.js --year 2026
 저장소를 내려받고 `npm ci --ignore-scripts`를 실행한 뒤 아래 명령으로 예시 페이지를 만드세요. Python 3이 필요합니다.
 
 ```sh
-npm run build
+npm run build:site
 python3 -m http.server 8000 --bind 127.0.0.1 --directory dist-site
 ```
 

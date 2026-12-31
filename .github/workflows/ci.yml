@@ -34,7 +34,7 @@ jobs:
       - run: npm run types
       - run: npm run lint
       - run: npm test
-      - run: npm run build
+      - run: npm run build:site
       - name: The command starts
         run: node dist/start.js --version
       - name: A second program counts random logs again

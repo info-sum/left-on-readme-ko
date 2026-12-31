@@ -28,13 +28,13 @@
     "node": ">=22.15 <23 || >=23.8"
   },
   "scripts": {
-    "build": "node scripts/build.mjs",
+    "build:site": "node scripts/build.mjs",
     "types": "tsc --noEmit",
     "lint": "biome check --error-on-warnings",
     "format": "biome check --write",
     "test": "vitest run",
     "check": "npm run types && npm run lint && npm test",
-    "site": "npm run build && python3 -m http.server 8000 --bind 127.0.0.1 -d dist-site",
+    "site": "npm run build:site && python3 -m http.server 8000 --bind 127.0.0.1 -d dist-site",
     "fonts": "uv run --with fonttools --with brotli fonts/build.py",
     "build:ko": "node scripts/build-ko.mjs"
   },

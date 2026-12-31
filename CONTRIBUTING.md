@@ -5,7 +5,7 @@ Small pull requests are easiest to review. For anything big, open an issue first
 ```bash
 npm install
 npm run check                          # types, lint, tests
-npm run build && node dist/start.js
+npm run build:site && node dist/start.js
 npm run site                           # website and demo on http://localhost:8000
 ```
 

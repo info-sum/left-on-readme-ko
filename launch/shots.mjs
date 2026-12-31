@@ -1,7 +1,7 @@
 /**
  * Takes the pictures for Product Hunt and the README from the demo of the
  * website. All of it is sample data.
- * Run `npm run build` first. Set CHROME when Chrome is not at its normal place.
+ * Run `npm run build:site` first. Set CHROME when Chrome is not at its normal place.
  */
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { setTimeout as sleep } from 'node:timers/promises'
