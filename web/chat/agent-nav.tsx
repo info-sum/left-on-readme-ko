@@ -62,7 +62,7 @@ export function AgentNav({ report, view, onGo, onYear, onBill }: AgentNavProps) 
           <NavItem
             onClick={onYear}
             icon={<CalendarIcon />}
-            title={`Your ${year.year}`}
+            title={`${year.year}년 결산`}
             note={`${plural(year.active, 'day')} with us`}
           />
         )}

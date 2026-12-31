@@ -4,7 +4,6 @@ import { type YearFacts, yearFacts } from '../../src/reports/facts.ts'
 import type { Report } from '../../src/reports/review.ts'
 import type { Year } from '../../src/reports/year.ts'
 import { AGENTS } from '../../src/shared/agents.ts'
-import { plural } from '../../src/shared/format.ts'
 import { INBOX } from '../chat/script.tsx'
 import type { Box } from '../drawing/canvas.ts'
 import { download, makeCardFile } from '../share/files.ts'
@@ -64,6 +63,7 @@ export function YearPage({ year, report, onLeave }: YearPageProps) {
     if (to < 0 || to >= scenes.length || to === index) return
 
     nextOrigin.current = from
+    setNamesShown(false)
     setIndex(to)
   }
 
@@ -89,6 +89,7 @@ export function YearPage({ year, report, onLeave }: YearPageProps) {
   return (
     <main
       class="year"
+      lang="ko"
       data-scene={scene.id}
       style={{ '--ground': ground, '--ink': paint.ink, '--pop': paint.accent }}
       onPointerDown={(event) => {
@@ -101,11 +102,11 @@ export function YearPage({ year, report, onLeave }: YearPageProps) {
     >
       <canvas ref={canvas} aria-hidden="true" />
       <header>
-        <ol class="steps" aria-label="Scenes">
+        <ol class="steps" aria-label="결산 항목">
           {scenes.map(({ id, title }, i) => (
             <li key={id}>
               <button
-                aria-label={`${i + 1} of ${scenes.length}: ${titleText(title)}`}
+                aria-label={`${i + 1}/${scenes.length}: ${titleText(title)}`}
                 aria-current={i === index ? 'step' : undefined}
                 data-done={i <= index}
                 onClick={goFrom(i)}
@@ -114,17 +115,17 @@ export function YearPage({ year, report, onLeave }: YearPageProps) {
           ))}
         </ol>
         <p>
-          Your {year.year}
+          {year.year}년 AI 코딩 결산
           {report.demo && (
             <>
               {' '}
-              · Demo<span class="wide"> with a sample year</span>
+              · 데모<span class="wide"> (예시 데이터)</span>
             </>
           )}
         </p>
         {onLeave && (
           <button class="leave" onClick={() => onLeave()}>
-            Skip to the chat
+            대화 분석(영문)
           </button>
         )}
       </header>
@@ -140,21 +141,21 @@ export function YearPage({ year, report, onLeave }: YearPageProps) {
       </div>
       {hover.day !== undefined && <DayNote year={year} day={hover.day} box={box.current} />}
       <footer>
-        <button class="back" onClick={goFrom(index - 1)} disabled={index === 0} aria-label="Back">
+        <button class="back" onClick={goFrom(index - 1)} disabled={index === 0} aria-label="이전">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M14.5 6l-6 6 6 6" />
           </svg>
         </button>
         {index === scenes.length - 1 ? (
           <button class="on" onClick={onLeave ? () => onLeave() : goFrom(0)}>
-            {onLeave ? 'Read our reviews' : 'See it again'}
+            {onLeave ? '대화 분석 보기(영문)' : '다시 보기'}
           </button>
         ) : (
           <button class="on" onClick={goFrom(index + 1)}>
-            {index === 0 ? 'Show me' : 'Next'}
+            {index === 0 ? '결산 시작' : '다음'}
           </button>
         )}
-        <p class="hint">Arrow keys work too</p>
+        <p class="hint">화살표 키로도 넘길 수 있어요</p>
       </footer>
       {playerFrom && (
         <Player reel={reel} from={playerFrom} onClose={() => setPlayerFrom(undefined)} />
@@ -183,14 +184,16 @@ const SceneText = ({ box, scene, areNamesShown, onToggleNames }: SceneTextProps)
       <h1 data-size={sizeOf(title.big)}>
         {title.before && <span class="line">{title.before} </span>}
         <span class="big">
-          <span>{title.big}</span>
+          <span>
+            {title.big}
+            {title.after && <small>{title.after}</small>}
+          </span>
         </span>
-        {title.after && <span class="line"> {title.after}</span>}
       </h1>
       <div class="body">{body}</div>
       {hidden && (
         <button class="names" aria-pressed={areNamesShown} onClick={onToggleNames}>
-          {areNamesShown ? 'Hide' : 'Show'} {hidden}
+          {hidden} {areNamesShown ? '숨기기' : '보기'}
         </button>
       )}
       {note && <p class="note">{note}</p>}
@@ -233,9 +236,7 @@ function DayNote({ year, day, box }: { year: Year; day: number; box: Box }) {
   return (
     <p class="spot" style={{ left: `${x}px`, top: `${y}px` }}>
       <b>{dayName(year.year, day)}</b>{' '}
-      {mainAgent
-        ? `${plural(messages, 'message')}, mostly to ${AGENTS[mainAgent.agent].name}`
-        : 'Silence'}
+      {mainAgent ? `메시지 ${messages}개 · 주로 ${AGENTS[mainAgent.agent].name}` : '활동 없음'}
     </p>
   )
 }
@@ -247,16 +248,16 @@ function Share({ onWatch, onSave }: ShareProps) {
 
   const save = () =>
     onSave().then(
-      () => setNote('Saved to your downloads.'),
-      () => setNote('This browser could not make the picture.'),
+      () => setNote('다운로드 폴더에 저장했어요.'),
+      () => setNote('이 브라우저에서는 이미지를 만들지 못했어요.'),
     )
 
   return (
     <div class="keep">
       <button class="filled" onClick={(event) => onWatch(event.currentTarget)}>
-        Watch my video
+        영상 보기(영문)
       </button>
-      <button onClick={save}>Save the picture</button>
+      <button onClick={save}>이미지 저장(영문)</button>
       <p role="status">{note}</p>
     </div>
   )

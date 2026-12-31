@@ -19,7 +19,11 @@ function App({ report }: { report: Report }) {
 
   const [page, setPage] = useState<Page>(() => {
     if (location.hash === '#bill') return 'bill'
-    return location.hash.startsWith('#year') || !reviews.length ? 'year' : 'chat'
+    return (year && !report.friend && !location.hash) ||
+      location.hash.startsWith('#year') ||
+      !reviews.length
+      ? 'year'
+      : 'chat'
   })
 
   const [start, setStart] = useState<string>()

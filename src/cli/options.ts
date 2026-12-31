@@ -5,11 +5,11 @@ import { fail } from './terminal.ts'
 
 const HELP = `Left on README: how do you treat your coding agents? Runs on your computer.
 
-  npx left-on-readme                 Open the report
-  npx left-on-readme bill            See your tokens, their price, your subagents and MCP servers
-  npx left-on-readme vs CODE         Compare yourself with a friend
-  npx left-on-readme spinner         Put jokes about you in Claude Code's loading line
-  npx left-on-readme spinner off     Put your old loading line back
+  node dist/start.js                 Open the report
+  node dist/start.js bill            See your tokens, their price, your subagents and MCP servers
+  node dist/start.js vs CODE         Compare yourself with a friend
+  node dist/start.js spinner         Put jokes about you in Claude Code's loading line
+  node dist/start.js spinner off     Put your old loading line back
 
 Options
   --yes                 Do not ask before the spinner changes
@@ -64,7 +64,7 @@ export function readOptions(): Options | undefined {
 function checkedCode(code?: string): string {
   if (!code) {
     return fail(
-      'Add the code of your friend: npx left-on-readme vs CODE\nIt is in the message that your friend copied at the end of their chat.',
+      'Add the code of your friend: node dist/start.js vs CODE\nIt is in the message that your friend copied at the end of their chat.',
     )
   }
 

@@ -428,10 +428,10 @@ test('the scenes say what is missing', () => {
   const saved = [1, 2].map((d) => say(at(6, d), 'hello there', { agent: 'gemini', saved: true }))
 
   expect(told(saved).cover).toMatch(
-    /what we still have of your messages to Gemini CLI.*no list of your messages to Gemini CLI/,
+    /남아 있는 기록입니다.*Gemini CLI.*Gemini CLI의 경우 저장된 대화만 집계했어요/,
   )
 
-  expect(told([say(at(6, 1))]).cover).toMatch(/everything you typed to Claude Code/)
+  expect(told([say(at(6, 1))]).cover).toMatch(/남아 있는 기록입니다.*Claude Code/)
 
   const mixed = [
     ...Array.from({ length: 90 }, (_, i) => say(at(6, 1, 12, i % 60), 'go', { agent: 'codex' })),
@@ -440,13 +440,13 @@ test('the scenes say what is missing', () => {
     ),
   ]
 
-  expect(told(mixed).folders).toContain('50% of the messages with a known folder')
-  expect(told(mixed).agents).toContain('The other one noticed.')
+  expect(told(mixed).folders).toContain('폴더를 확인할 수 있는 메시지 중 50%')
+  expect(told(mixed).agents).toContain('도구별로 보낸 메시지 수를 비교했어요.')
 })
 
 test('two agents without a busy month have no main agent, and no change of it', () => {
   const few = [1, 2, 3].map((d) => say(at(6, d), 'hello', { agent: d > 1 ? 'codex' : 'claude' }))
-  expect(told(few).agents).toMatch(/^You stayed with Codex\..*2 messages.*1 message/s)
+  expect(told(few).agents).toMatch(/^가장 자주 쓴 도구 Codex.*메시지 2개.*메시지 1개/s)
 })
 
 test('a repeated message that could be private stays hidden until you ask', () => {
@@ -465,5 +465,12 @@ test('friendly words are not a no, and a year without words has no scene for the
   ).toBe(2)
 
   expect(told([say(at(5, 1), '👍')]).words).toBeUndefined()
-  expect(told([say(at(5, 1), 'hello')]).words).toContain('It was not in a README.')
+  expect(told([say(at(5, 1), 'hello')]).words).toContain('직접 입력한 단어 수 1 개')
+})
+
+test('한국어 반복 문구도 직접 열기 전에는 화면에 표시하지 않는다', () => {
+  const same = Array.from({ length: 12 }, (_, i) => say(at(3, 1 + i), '푸시해줘'))
+  expect(told(same).again).not.toContain('푸시해줘')
+  expect(told(same, true).again).toContain('푸시해줘')
+  expect(told(same).days).toContain('메시지 12개')
 })

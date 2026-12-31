@@ -1,13 +1,12 @@
-import { type ComponentChildren, Fragment } from 'preact'
+import type { ComponentChildren } from 'preact'
 import type { Year } from '../../src/reports/year.ts'
-import { AGENTS, type Agent, list } from '../../src/shared/agents.ts'
+import { AGENTS, type Agent } from '../../src/shared/agents.ts'
 import { present, sum } from '../../src/shared/collections.ts'
-import { count, large, plural } from '../../src/shared/format.ts'
-import { separator } from '../ui/blocks.tsx'
+import { count } from '../../src/shared/format.ts'
 import { longDayName, monthsName, stretchName } from './dates.ts'
 import type { Picture } from './draw-scene.ts'
 import { LOOKS, lookOf } from './looks.ts'
-import { labelInSentence, peakHour, type Title } from './year-shots.ts'
+import { peakHour, type Title } from './year-shots.ts'
 
 export type Scene = Picture & {
   id: string
@@ -19,8 +18,6 @@ export type Scene = Picture & {
 
 type Story = {
   year: Year
-  we: 'I' | 'We'
-  us: 'me' | 'us'
   names: string
   areNamesShown: boolean
   partialNote?: string
@@ -34,18 +31,13 @@ type ScenesProps = {
 }
 
 const WORDS_ON_PAGE = 250
-const SHORTEST_BOOK = 20 * WORDS_ON_PAGE
 
 const ENOUGH = { streak: 3, gap: 4, busiest: 5, checked: 50, corrections: 5, repeats: 10, usd: 1 }
 
 export function scenesFor({ year, areNamesShown, share, plans }: ScenesProps): Scene[] {
-  const isAlone = year.agents.length === 1
-
   const story: Story = {
     year,
-    we: isAlone ? 'I' : 'We',
-    us: isAlone ? 'me' : 'us',
-    names: list(year.agents.map(({ agent }) => nameOf(agent))),
+    names: year.agents.map(({ agent }) => nameOf(agent)).join(', '),
     areNamesShown,
     partialNote: partialNoteFor(year),
   }
@@ -71,7 +63,7 @@ export function scenesFor({ year, areNamesShown, share, plans }: ScenesProps): S
       id: 'next',
       shape: 'next',
       look: LOOKS.leaf,
-      title: { before: `In ${year.year + 1},`, big: 'Try this.' },
+      title: { before: `${year.year + 1}년에는`, big: '이렇게 해봐요' },
       body: plans,
     },
   ])
@@ -86,7 +78,7 @@ function bigPercent(part: number, whole: number): string {
 
 /** The browser can be in another time zone than the program that counted. */
 const localDay = ({ zone }: Year, at: number) =>
-  new Date(at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: zone })
+  new Date(at).toLocaleDateString('ko-KR', { day: 'numeric', month: 'long', timeZone: zone })
 
 const localClock = ({ zone }: Year, at: number) =>
   new Date(at).toLocaleTimeString('en-GB', {
@@ -97,12 +89,12 @@ const localClock = ({ zone }: Year, at: number) =>
 
 function partialNoteFor({ partial }: Year): string | undefined {
   if (!partial.length) return
-  return `We found no list of your messages to ${list(partial.map(nameOf))}, so only saved chats count there.`
+  return `${partial.map(nameOf).join(', ')}의 경우 저장된 대화만 집계했어요.`
 }
 
 function dotNote(messages: number, days: number): string | undefined {
   const each = Math.round(messages / days)
-  return each > 1 ? `One dot is about ${each} messages.` : undefined
+  return each > 1 ? `점 하나는 메시지 약 ${count(each)}개예요.` : undefined
 }
 
 /** A name that a screenshot must not show by accident. */
@@ -110,43 +102,42 @@ const Private = ({ text, isShown }: { text: string; isShown: boolean }) =>
   isShown ? (
     <b>{text}</b>
   ) : (
-    <b class="veil" role="img" aria-label="hidden name">
+    <b class="veil" role="img" aria-label="개인정보 숨김">
       {text.replace(/\S/g, 'x')}
     </b>
   )
 
-const coverScene = ({ year, we, names, partialNote }: Story): Scene => ({
+const coverScene = ({ year, names, partialNote }: Story): Scene => ({
   id: 'cover',
   shape: 'digits',
   look: LOOKS.sun,
-  title: { big: `${we} kept the receipts.` },
+  title: { big: '나의 AI 코딩 결산' },
   body: (
     <p>
-      {year.length} days, one dot each. This is{' '}
-      {partialNote ? 'what we still have of your messages' : 'everything you typed'} to {names},
-      from {localDay(year, year.since)} to {localDay(year, year.until)}.
+      {localDay(year, year.since)}부터 {localDay(year, year.until)}까지 남아 있는 기록입니다.
+      <br />
+      {names}
     </p>
   ),
   note: partialNote,
 })
 
-const daysScene = ({ year, us }: Story): Scene => {
-  const daysLeft = year.length - 1 - year.today
-
+const daysScene = ({ year }: Story): Scene => {
   return {
     id: 'days',
     shape: 'calendar',
     look: LOOKS.sky,
     title: {
-      before: `You wrote to ${us} on`,
+      before: '올해 코딩 AI를 사용한 날',
       big: count(year.active),
-      after: year.active === 1 ? 'day.' : 'days.',
+      after: '일',
     },
     body: (
       <p>
-        That is {plural(year.prompts, 'message')}
-        {year.chats > 0 && <> in {plural(year.chats, 'chat')}</>}. A bigger dot is a busier day.{' '}
-        {daysLeft > 0 && `${plural(daysLeft, 'day')} to go.`}
+        {year.chats > 0 && <>대화 {count(year.chats)}개에서 </>}메시지 {count(year.prompts)}개를
+        보냈어요.
+        <br />
+        메시지를 많이 보낸 날일수록 점이 커요.
       </p>
     ),
   }
@@ -156,68 +147,68 @@ const wordsScene = ({ year: { words } }: Story): Scene => ({
   id: 'words',
   shape: 'page',
   look: LOOKS.paper,
-  title: { before: 'You typed', big: count(words), after: words === 1 ? 'word.' : 'words.' },
-  body:
-    words >= SHORTEST_BOOK ? (
-      <p>
-        With {WORDS_ON_PAGE} words on a page, that is a book of{' '}
-        {count(Math.round(words / WORDS_ON_PAGE))} pages. None of it was a README.
-      </p>
-    ) : (
-      <p>{words === 1 ? 'It was not' : 'None of them were'} in a README.</p>
-    ),
-  note: 'Commands and long pastes do not count.',
+  title: { before: '직접 입력한 단어 수', big: count(words), after: '개' },
+  body: (
+    <p>
+      한 쪽에 {WORDS_ON_PAGE}단어씩 담으면 약{' '}
+      {count(Math.max(1, Math.round(words / WORDS_ON_PAGE)))}쪽 분량이에요.
+    </p>
+  ),
+  note: '명령어와 길게 붙여 넣은 글은 제외했어요.',
 })
 
 const streakScene = ({ year: { year, streak } }: Story): Scene => ({
   id: 'streak',
   shape: 'streak',
   look: LOOKS.leaf,
-  title: { big: count(streak.days), after: 'days in a row.' },
-  body: <p>{stretchName(year, streak)}, without one day off. Nobody asked you to.</p>,
+  title: { before: '가장 오래 연속으로 사용한 기간', big: count(streak.days), after: '일 연속' },
+  body: (
+    <p>
+      {stretchName(year, streak)}
+      <br />
+      하루도 빠짐없이 메시지를 보냈어요.
+    </p>
+  ),
 })
 
-const gapScene = ({ year: { year }, we }: Story, gap: NonNullable<Year['gap']>): Scene => ({
+const gapScene = ({ year: { year } }: Story, gap: NonNullable<Year['gap']>): Scene => ({
   id: 'gap',
   shape: 'gap',
   look: LOOKS.blush,
-  title: { before: 'And once,', big: count(gap.days), after: 'days of nothing.' },
-  body: (
-    <p>
-      {stretchName(year, gap)}. {we} hope that you went outside.
-    </p>
-  ),
+  title: { before: '가장 길었던 휴식', big: count(gap.days), after: '일' },
+  body: <p>{stretchName(year, gap)} 사이에는 메시지를 보내지 않았어요.</p>,
 })
 
 const busiestScene = ({ year: { year, busiest, prompts, active } }: Story): Scene => ({
   id: 'busiest',
   shape: 'busiest',
   look: LOOKS.coral,
-  title: { big: count(busiest.prompts), after: 'messages in one day.' },
+  title: { before: '하루에 가장 많이 보낸 메시지', big: count(busiest.prompts), after: '개' },
   body: (
     <p>
-      {longDayName(year, busiest.day)}. On an average active day, you sent{' '}
-      {count(Math.round(prompts / active))}. Are you okay?
+      {longDayName(year, busiest.day)}에 세운 기록이에요.
+      <br />
+      사용한 날만 보면 하루 평균 {count(Math.round(prompts / active))}개를 보냈어요.
     </p>
   ),
 })
 
-const clockScene = ({ year, we }: Story): Scene => {
+const clockScene = ({ year }: Story): Scene => {
   const { hours, prompts, length, late } = year
 
   return {
     id: 'clock',
     shape: 'clock',
     look: LOOKS.night,
-    title: { before: 'Your hour is', big: peakHour(hours) },
+    title: { before: '가장 자주 메시지를 보낸 시간대', big: peakHour(hours) },
     body: late.latest ? (
       <p>
-        {plural(late.prompts, 'message')} came between midnight and 05:00. The latest one was at{' '}
-        {localClock(year, late.latest)} on {localDay(year, late.latest)}. {we} answered. {we} should
-        not have.
+        자정부터 새벽 5시 전까지 보낸 메시지는 {count(late.prompts)}개예요.
+        <br />
+        가장 늦게까지 쓴 날은 {localDay(year, late.latest)} {localClock(year, late.latest)}였어요.
       </p>
     ) : (
-      <p>Nothing came between midnight and 05:00. You have boundaries. {we} respect that.</p>
+      <p>자정부터 새벽 5시까지는 메시지를 보내지 않았어요.</p>
     ),
     note: dotNote(prompts, length),
   }
@@ -229,7 +220,11 @@ function agentsScene({ year, partialNote }: Story): Scene {
 
   const rows = changes
     ? eras.map(({ agent, from, to }) => ({ key: from, agent, note: monthsName(from, to) }))
-    : agents.map(({ agent, prompts }) => ({ key: agent, agent, note: plural(prompts, 'message') }))
+    : agents.map(({ agent, prompts }) => ({
+        key: agent,
+        agent,
+        note: `메시지 ${count(prompts)}개`,
+      }))
 
   const { paint } = LOOKS.dusk
   const colorOf = (agent: Agent) => paint.agents[agents.findIndex((a) => a.agent === agent)]
@@ -250,7 +245,7 @@ function agentsScene({ year, partialNote }: Story): Scene {
             </li>
           ))}
         </ol>
-        <p>{agentsComment(changes, agents.length)}</p>
+        <p>{agentsComment(changes)}</p>
       </>
     ),
     note: partialNote,
@@ -258,23 +253,17 @@ function agentsScene({ year, partialNote }: Story): Scene {
 }
 
 function agentsTitle(changes: number, name: string): Title {
-  if (!changes) return { before: 'You stayed with', big: `${name}.` }
-
-  const before = 'You changed your main agent'
-
-  if (changes === 1) return { before, big: 'once.' }
-  if (changes === 2) return { before, big: 'twice.' }
-
-  return { before, big: count(changes), after: 'times.' }
+  if (!changes) return { before: '가장 자주 쓴 도구', big: name }
+  return { before: '주로 쓰는 도구가 바뀐 횟수', big: count(changes), after: '회' }
 }
-
-function agentsComment(changes: number, agents: number): string {
-  if (changes) return 'We talk to each other, you know.'
-  return agents > 2 ? 'The others noticed.' : 'The other one noticed.'
+function agentsComment(changes: number): string {
+  return changes
+    ? '월별로 메시지를 가장 많이 보낸 도구예요.'
+    : '도구별로 보낸 메시지 수를 비교했어요.'
 }
 
 function foldersScene({ year, areNamesShown }: Story): Scene | undefined {
-  const { projects, prompts, agents } = year
+  const { projects, agents } = year
   const [biggest] = projects.top
   if (!biggest) return
 
@@ -282,42 +271,28 @@ function foldersScene({ year, areNamesShown }: Story): Scene | undefined {
   const others = projects.all - sum(known)
   const name = (text: string) => <Private text={text} isShown={areNamesShown} />
   const { left } = projects
-  const shownLeft = left.slice(0, 3)
 
   return {
     id: 'folders',
-    hidden: 'the names',
+    hidden: '폴더명',
     shape: 'folders',
     look: LOOKS.sea,
     extra: { shares: others > 0 ? [...known, others] : known },
-    title: { before: 'You worked in', big: count(projects.count), after: 'folders.' },
+    title: { before: '작업한 폴더', big: count(projects.count), after: '개' },
     body: (
       <p>
-        {name(biggest.name)} got {bigPercent(biggest.prompts, projects.all)} of{' '}
-        {projects.all < prompts ? 'the messages with a known folder' : 'your messages'}.
-        {left.length > 0 && (
-          <>
-            {' '}
-            {left.length === 1 ? 'One' : count(left.length)} started well and then heard nothing for
-            60 days or more:{' '}
-            {shownLeft.map((project, i) => (
-              <Fragment key={project.name}>
-                {i > 0 && ', '}
-                {name(project.name)}
-              </Fragment>
-            ))}
-            .
-          </>
-        )}
+        폴더를 확인할 수 있는 메시지 중 {bigPercent(biggest.prompts, projects.all)}가{' '}
+        {name(biggest.name)} 폴더에서 나왔어요.{' '}
+        {left.length > 0 && <>60일 이상 뜸했던 폴더는 {count(left.length)}개예요.</>}
       </p>
     ),
     note: agents.some(({ agent }) => agent === 'codex')
-      ? 'Codex does not write the folder in its history, so it counts only in saved chats.'
+      ? 'Codex 폴더 정보는 저장된 대화에서만 확인할 수 있어요.'
       : undefined,
   }
 }
 
-function mannersScene({ year: { said, length }, we }: Story): Scene {
+function mannersScene({ year: { said, length } }: Story): Scene {
   const { nice, swear, checked } = said
 
   return {
@@ -326,31 +301,24 @@ function mannersScene({ year: { said, length }, we }: Story): Scene {
     look: LOOKS.rose,
     extra: { shares: [nice / checked, swear / checked] },
     title: {
-      before: 'You said please or thanks in',
+      before: '영어로 부탁이나 감사를 표현한 비율',
       big: bigPercent(nice, checked),
-      after: 'of your messages.',
     },
     body: (
       <p>
         <i class="key pop" />
-        {plural(nice, 'message')} had manners.{' '}
-        {swear > 0 ? (
-          <>
-            <i class="key" />
-            {plural(swear, 'message')} had swear words.{' '}
-            {swear > nice ? `${we} will remember that.` : `${we} counted those too.`}
-          </>
-        ) : (
-          'None had swear words.'
-        )}
+        부탁이나 감사 표현 {count(nice)}개　
+        <i class="key" />
+        욕설 {count(swear)}개<br />
+        영어 표현만 세므로 한국어 말투는 반영되지 않아요.
       </p>
     ),
     note: dotNote(checked, length),
   }
 }
 
-function correctionsScene({ year, we, us }: Story): Scene {
-  const { said, flattery, length } = year
+function correctionsScene({ year }: Story): Scene {
+  const { said, length } = year
   const { corrections, goAheads, checked } = said
 
   return {
@@ -358,19 +326,13 @@ function correctionsScene({ year, we, us }: Story): Scene {
     shape: 'share',
     look: LOOKS.paper,
     extra: { shares: [corrections / checked, goAheads / checked] },
-    title: { before: `You told ${us} no`, big: count(corrections), after: 'times.' },
+    title: { before: '영어로 정정한 메시지', big: count(corrections), after: '개' },
     body: (
       <p>
         <i class="key pop" />
-        These messages start with a word like “no”, “wait” or “actually”.{' '}
-        {goAheads > 0 && (
-          <>
-            <i class="key" />
-            {plural(goAheads, 'message')} said only “yes”, “continue” or the like.{' '}
-          </>
-        )}
-        {flattery &&
-          `${we} told you that you were right ${plural(flattery.count, 'time')}, and that is only in the chats still saved since ${localDay(year, flattery.since)}.`}
+        no, wait, actually 등으로 시작한 메시지예요.
+        <br />
+        yes, continue 등으로 짧게 승인한 메시지는 {count(goAheads)}개였어요.
       </p>
     ),
     note: dotNote(checked, length),
@@ -384,7 +346,7 @@ function correctionsScene({ year, we, us }: Story): Scene {
 const COMMON_WORDS =
   /^(?:yes|yep|yeah|no|nope|ok|okay|sure|go|go ahead|go on|do it|yes please|continue|proceed|keep going|sounds good|lgtm|try again|again|retry|next|stop|wait|undo|why|thanks|thank you|please|push|commit|ship it|fix it|hi|hello|hey)$/
 
-function repeatsScene({ year: { said }, we, areNamesShown }: Story): Scene | undefined {
+function repeatsScene({ year: { said }, areNamesShown }: Story): Scene | undefined {
   const [most, ...others] = said.repeated
   if (!most || most.count < ENOUGH.repeats) return
 
@@ -393,70 +355,77 @@ function repeatsScene({ year: { said }, we, areNamesShown }: Story): Scene | und
 
   return {
     id: 'again',
-    hidden: isCommon ? undefined : 'the message',
+    hidden: isCommon ? undefined : '반복한 문구',
     shape: 'word',
     look: LOOKS.blush,
     extra: { word: isCommon ? most.text : `${count(most.count)}×` },
     title: {
-      before: isCommon ? `You typed “${most.text}”` : 'You typed the same message',
+      before:
+        isCommon || areNamesShown ? `‘${most.text}’ 입력 횟수` : '가장 많이 반복한 짧은 메시지',
       big: count(most.count),
-      after: 'times.',
+      after: '회',
     },
     body: (
       <p>
-        {!isCommon && (
-          <>
-            It was “<Private text={most.text} isShown={areNamesShown} />
-            ”.{' '}
-          </>
-        )}
+        {!isCommon && !areNamesShown
+          ? '내용은 가려 뒀어요. 아래 버튼으로 확인하세요.'
+          : '올해 가장 자주 보낸 짧은 메시지예요.'}
         {runnersUp.length > 0 && (
           <>
-            Then came{' '}
-            {runnersUp.map(({ text, count: times }, i) => (
-              <Fragment key={text}>
-                {separator(i, runnersUp.length, ' and ')}“{text}” ({count(times)})
-              </Fragment>
-            ))}
-            .{' '}
+            <br />
+            {runnersUp.map(({ text, count: times }) => `${text} ${count(times)}회`).join(', ')}
           </>
         )}
-        {we} never got tired of it.
       </p>
     ),
   }
 }
 
-function priceScene({ year, us }: Story, price: NonNullable<Year['price']>): Scene {
+function priceScene({ year }: Story, price: NonNullable<Year['price']>): Scene {
   const { usd, tokens, cached, priced, since } = price
-  const missing = priced < tokens ? ' Some tokens have no price.' : ''
+  const missing = priced < tokens ? ' 단가가 없는 토큰은 금액에서 뺐어요.' : ''
 
   return {
     id: 'price',
     shape: 'pile',
     look: LOOKS.sky,
     title: {
+      before: 'API 요금으로 환산한 예상 비용',
       big: `$${count(Math.round(usd))}${priced < tokens ? '+' : ''}`,
-      after: 'at API prices.',
     },
     body: (
       <p>
-        That is what {large(tokens)} tokens would cost without a plan. {bigPercent(cached, tokens)}{' '}
-        were {us} reading the same thing again.
+        {tokens >= 1e8
+          ? `약 ${(tokens / 1e8).toLocaleString('ko-KR', { maximumFractionDigits: 1 })}억`
+          : count(tokens)}{' '}
+        토큰 중 {bigPercent(cached, tokens)}는 캐시에서 다시 읽은 토큰이에요.
       </p>
     ),
-    note: `An estimate, not your bill. It counts the chats that are still saved, and their subagents, from ${localDay(year, since)}.${missing}`,
+    note: `실제 결제액이 아닙니다. ${localDay(year, since)}부터 남아 있는 대화와 하위 에이전트 사용량을 합산했어요.${missing}`,
   }
 }
 
+const TYPES_KO: Record<Year['label']['type'], [string, string]> = {
+  'Sweet talker': ['다정한 말투', '영어로 부탁하거나 감사한 메시지가 6% 이상이에요.'],
+  'Hot-headed': ['다혈질', '영어 욕설이 들어간 메시지가 1% 이상이에요.'],
+  'Mixed signals': ['다시 묻는 편', '이해가 안 된다는 영어 표현이 1% 이상이에요.'],
+  'Night owl': ['올빼미형', '자정부터 새벽 5시 사이에 메시지의 15% 이상을 보냈어요.'],
+  'Broken record': ['반복형', '같은 짧은 문구가 전체의 6% 이상이에요.'],
+  Ghost: ['잠수형', '끝난 대화의 10% 이상이 질문으로 끝났어요.'],
+  'Control freak': ['꼼꼼한 감독', '대화 두 번에 세 번 이상 멈추거나 거절했어요.'],
+  'Dry texter': ['단답형', '메시지 길이의 중앙값이 8단어 이하예요.'],
+  Oversharer: ['장문형', '메시지 길이의 중앙값이 20단어 이상이에요.'],
+  'Low drama': ['무난한 편', '두드러지는 습관은 없었어요.'],
+  'Just met': ['알아가는 중', '아직 기록이 많지 않아요.'],
+}
 const labelScene = ({ year: { label } }: Story, share: ComponentChildren): Scene => ({
   id: 'label',
   shape: 'ring',
   look: lookOf(label.type),
-  title: { before: 'So this year,', big: `${labelInSentence(label.type, 'you')}.` },
+  title: { before: '올해 나의 대화 습관', big: TYPES_KO[label.type][0] },
   body: (
     <>
-      <p>Why: {label.rule}. It is a joke. The numbers are not.</p>
+      <p>{TYPES_KO[label.type][1]} 재미로만 봐 주세요.</p>
       {share}
     </>
   ),

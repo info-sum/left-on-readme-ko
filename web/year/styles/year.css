@@ -1,3 +1,97 @@
 @import './page.css';
 @import './scene.css';
 @import './plans.css';
+
+.year:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  letter-spacing: -0.02em;
+}
+.year:lang(ko) .telling h1 {
+  line-height: 1.25;
+  row-gap: 0.22em;
+  min-width: 0;
+  max-width: 100%;
+}
+.year:lang(ko) .body,
+.year:lang(ko) .note {
+  line-height: 1.48;
+}
+.year:lang(ko) .big {
+  max-width: 100%;
+}
+.year:is([data-scene='cover'], [data-scene='label'], [data-scene='next'], [data-scene='agents'])
+  .telling
+  h1
+  .big {
+  line-height: 1.22;
+  font-size: clamp(2rem, 8vw, 5.2rem);
+  letter-spacing: -0.055em;
+}
+.year .telling h1 .line {
+  overflow-wrap: anywhere;
+}
+.year[data-scene='price'] .telling h1 .big {
+  font-size: clamp(1.9rem, 14vw, 7.4rem);
+}
+@media (min-width: 52rem) and (min-aspect-ratio: 1 / 1) {
+  .year[data-scene='price'] .telling h1 .big {
+    font-size: min(6.9vw, 7.4rem);
+  }
+}
+
+.year:lang(ko) .telling h1 {
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: normal;
+}
+.year:lang(ko) .telling h1 .line {
+  max-width: 100%;
+}
+.year:lang(ko) .telling h1 .big {
+  white-space: nowrap;
+  word-break: normal;
+  overflow-wrap: normal;
+  letter-spacing: -0.018em;
+}
+.year:lang(ko) .big small {
+  display: inline-block;
+  font:
+    800 0.38em / 1.2 system-ui,
+    sans-serif;
+  letter-spacing: -0.04em;
+  margin-left: 0.12em;
+  vertical-align: baseline;
+}
+.year:lang(ko) .telling h1[data-size='middle'] .big {
+  font-size: min(12vw, 6rem);
+}
+.year:lang(ko) .telling h1[data-size='long'] .big {
+  font-size: min(8vw, 4.2rem);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.22;
+}
+.year:lang(ko)[data-scene='price'] .telling h1 .big {
+  font-size: min(15vw, 7rem);
+}
+.year:lang(ko)[data-scene='cover'] .telling h1 .big {
+  white-space: normal;
+  font-size: min(8vw, 5rem);
+  line-height: 1.2;
+}
+@media (min-width: 52rem) and (min-aspect-ratio: 1 / 1) {
+  .year:lang(ko) .telling h1[data-size='middle'] .big,
+  .year:lang(ko)[data-scene='price'] .telling h1 .big {
+    font-size: min(6.9vw, 7rem);
+  }
+  .year:lang(ko) .telling h1[data-size='short'] .big {
+    font-size: min(10vw, 9rem);
+  }
+  .year:lang(ko):is([data-scene='label'], [data-scene='next'], [data-scene='agents'])
+    .telling
+    h1
+    .big {
+    font-size: min(5vw, 4.8rem);
+  }
+}

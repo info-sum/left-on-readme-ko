@@ -1,4 +1,5 @@
-import { SHORT_MONTHS } from '../../../src/shared/time.ts'
+const SHORT_MONTHS = Array.from({ length: 12 }, (_, i) => `${i + 1}월`)
+
 import { type Ctx, fillCircle, posterFont, systemFont } from '../../drawing/canvas.ts'
 import { dateOf } from '../dates.ts'
 import type { ShapeProps } from '../dots.ts'
@@ -42,7 +43,7 @@ const MARKS: Partial<Record<Shape, DrawMarks>> = {
       const name = SHORT_MONTHS[month]!
 
       if (isTall) drawLabel(ctx, name, x - step * 0.35, y, size, 'right')
-      else drawLabel(ctx, name[0]!, x, y + step * 0.8, size)
+      else drawLabel(ctx, String(month + 1), x, y + step * 0.8, size)
     }
   },
 

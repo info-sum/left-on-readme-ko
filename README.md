@@ -1,101 +1,66 @@
-# Left on README
+# Left on README 한국어판
 
-How do you treat your coding agents?
+올해 코딩 AI에 가장 많이 보낸 말은 뭘까요? 내 컴퓨터에 남아 있는 대화를 읽고 **사용한 날, 자주 보낸 문구, 가장 바빴던 하루, API 요금으로 환산한 예상 비용**을 한글로 보여줍니다.
 
-Claude Code, Codex and four other coding agents save every chat to your disk. Left on README goes through those files and tells you who keeps who waiting, how often you cut your agent off, and which of its questions you never answered. It also adds up what it all cost.
+[원본 프로젝트](https://github.com/rajsb/left-on-readme) · [설치 및 실행](#설치-및-실행) · [집계 방식](docs/how-it-counts.md) · [MIT 라이선스](LICENSE)
 
-```bash
-npx left-on-readme
+<p align="center">
+  <img src="assets/ko-demo-days.jpg" width="32%" alt="예시: 사용한 날 260일과 연간 달력">
+  <img src="assets/ko-demo-streak.jpg" width="32%" alt="예시: 31일 연속 사용 기록">
+  <img src="assets/ko-demo-cost.jpg" width="32%" alt="예시: API 요금 환산액 303달러 이상">
+</p>
+
+위 화면은 원본에 포함된 **가상 데이터**로 만든 예시입니다. 개인 대화나 실제 사용 기록은 포함하지 않았습니다.
+
+## 설치 및 실행
+
+macOS 또는 Linux에서 [Node.js 24 LTS](https://nodejs.org/)와 Git을 설치한 뒤 터미널에서 실행하세요. Windows 네이티브 환경은 아직 지원하지 않습니다.
+
+```sh
+git clone https://github.com/info-sum/left-on-readme-ko.git
+cd left-on-readme-ko
+npm ci --ignore-scripts
+npm run build:ko
+node dist/start.js --year 2026
 ```
 
-![The app: Claude Code calls the user a sweet talker, compares reply times, and shows a receipt for $303+ at API prices. All of it is sample data.](assets/gallery/loop.gif)
+브라우저에서 연말 결산이 열립니다. 화살표 키나 **다음** 버튼으로 넘겨 보세요. 연도를 바꾸려면 `2026`을 원하는 연도로 바꾸면 됩니다. 실행을 끝내려면 터미널에서 `Ctrl+C`를 누르세요.
 
-[Try the demo](https://rajsb.github.io/left-on-readme/demo.html) on sample data first, if you like.
+다시 볼 때는 저장소 폴더에서 마지막 명령만 실행하면 됩니다. `npx left-on-readme`는 **영문 원본**을 실행합니다. 이 한국어판은 npm에 배포하지 않았습니다.
 
-It runs on your machine. There's no account and no tracking, and it doesn't upload anything.
+<details>
+<summary>내 기록을 읽지 않고 예시 화면부터 보기</summary>
 
-You need Node.js 22.15 or newer (23.0 to 23.7 won't work) on macOS or Linux. Windows isn't supported yet.
+저장소를 내려받고 `npm ci --ignore-scripts`를 실행한 뒤 아래 명령으로 예시 페이지를 만드세요. Python 3이 필요합니다.
 
-## What you get
-
-- **A label from each agent**, like "ghost" or "control freak", with the rule behind it. You can then ask it questions: who keeps who waiting, whether you fight a lot, whether you're polite. It looks like a chat, but every answer is a template filled in with your numbers.
-- **The questions you left on read**, each with the command that reopens that chat.
-- **The bill**: tokens and API prices by agent, project, model, month and chat, how many subagents ran, and which MCP servers you use or never touched. It ends with tips for spending less.
-- **What you keep typing.** If you've said "use pnpm" thirty times, it probably belongs in your `CLAUDE.md`.
-- **Your agents side by side**, and your year as 365 dots.
-- **A picture or a short video to post.** They contain numbers, dates, a label and agent names. Messages, folder names and MCP server names stay out.
-
-![The bill, with sample data](assets/screenshots/bill.png)
-
-## Commands
-
-| Command                          |                                                                                  |
-| -------------------------------- | -------------------------------------------------------------------------------- |
-| `npx left-on-readme`             | Opens the report                                                                 |
-| `npx left-on-readme bill`        | Goes straight to the bill                                                        |
-| `npx left-on-readme --year 2025` | Shows another year                                                               |
-| `npx left-on-readme vs CODE`     | Compares you with a friend. The code holds their numbers, so nothing is uploaded |
-| `npx left-on-readme spinner`     | Puts your numbers in Claude Code's loading line. `spinner off` undoes it         |
-| `npx left-on-readme --json`      | Prints the numbers                                                               |
-
-The report opens at `left-on-readme.localhost`, which is your own computer and works for nobody else. If your browser can't find it, use `localhost` with the same number and key.
-
-## What it reads
-
-| Agent       | Saved chats                                       | Everything you typed      |
-| ----------- | ------------------------------------------------- | ------------------------- |
-| Claude Code | `~/.claude/projects`                              | `~/.claude/history.jsonl` |
-| Codex       | `~/.codex/sessions`, `~/.codex/archived_sessions` | `~/.codex/history.jsonl`  |
-| OpenCode    | `~/.local/share/opencode/opencode.db`             |                           |
-| Gemini CLI  | `~/.gemini/tmp`                                   |                           |
-| Copilot CLI | `~/.copilot/session-state`                        |                           |
-| Grok Build  | `~/.grok/sessions`                                |                           |
-
-It follows `CLAUDE_CONFIG_DIR`, `CODEX_HOME`, `XDG_DATA_HOME`, `GEMINI_CLI_HOME`, `COPILOT_HOME` and `GROK_HOME`. It doesn't read the Claude or ChatGPT apps, cloud sessions, or Cursor.
-
-Every agent goes back to a different day, so the app shows the dates for each one. The year can go back further than the chats, because Claude Code and Codex keep a separate list of what you typed.
-
-### Keep your chats for longer
-
-Claude Code and Gemini CLI delete chats that you haven't used for 30 days. You can change that, but it doesn't bring back old ones.
-
-| Agent                                                                               | File                      | Setting for a year                                        |
-| ----------------------------------------------------------------------------------- | ------------------------- | --------------------------------------------------------- |
-| [Claude Code](https://code.claude.com/docs/en/settings-reference#cleanupperioddays) | `~/.claude/settings.json` | `"cleanupPeriodDays": 365`                                |
-| [Gemini CLI](https://geminicli.com/docs/cli/session-management/#session-retention)  | `~/.gemini/settings.json` | `"general": { "sessionRetention": { "maxAge": "365d" } }` |
-
-Codex, OpenCode and Copilot CLI don't document a limit. Grok Build only deletes chats if you set `cleanup_ttl_days`.
-
-[SECURITY.md](SECURITY.md) lists every file it reads or writes.
-
-## Accuracy
-
-Every number is counted from the logs, except the price, which is an estimate at public API rates. If you're on a subscription, you paid something else.
-
-A second program in `check/` recounts everything from scratch. On 1,095 public sessions from 87 datasets, the two agreed on every number. Real versions of Claude Code, Codex and OpenCode were also run against a stub model with every action written down, and the app returned the same list.
-
-Known gaps:
-
-- It misses about one real question in four, so your "left on read" count may be too low.
-- The bill of Claude Code and Codex was recounted on 14.9 billion public tokens. The other four agents only have unit tests for theirs.
-- Claude Code and older versions of Codex don't log what a summary of a long chat used, so the bill can be a little too low.
-- Older Claude Code logs don't say who typed a message. Those chats are skipped, and the report says how many.
-- Word counts, such as "please" and swearing, only know English.
-
-The labels are jokes. The rules behind them are real, but they don't say whether you're good to work with.
-
-[How it counts](docs/how-it-counts.md) has the definitions, the test data, and the commands to check your own logs.
-
-## Development
-
-```bash
-npm install
-npm run check
-npm run build && node dist/start.js
+```sh
+npm run build
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist-site
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md), including how to add another agent.
+브라우저에서 [예시 결산](http://127.0.0.1:8000/demo.html#year)을 엽니다. 종료는 `Ctrl+C`입니다.
+</details>
 
-## License
+## 어떤 기록을 읽나요?
 
-MIT. `THIRD_PARTY.txt` lists the licenses of bundled code. The agent logos come from [Lobe Icons](https://github.com/lobehub/lobe-icons). Product names and logos belong to their owners, and this project isn't affiliated with any of them.
+- Claude Code, Codex, OpenCode, Gemini CLI, Copilot CLI, Grok Build의 로컬 기록을 읽습니다. ChatGPT 웹·앱, 클라우드 전용 세션, Cursor는 집계하지 않습니다.
+- 기록이 삭제됐거나 다른 컴퓨터에 있다면 일부 기간이 빠질 수 있습니다. Claude Code와 Codex는 입력 기록이 대화보다 오래 남기도 해서 사용일과 비용의 집계 기간이 다를 수 있습니다.
+- 비용은 남아 있는 토큰에 API 단가를 적용한 추정치입니다. 구독료나 실제 결제액이 아닙니다. `+`는 단가를 확인할 수 없어 합산하지 못한 토큰이 있다는 뜻입니다.
+
+## 한글로 바뀐 부분
+
+연간 결산을 첫 화면으로 열고, 달력과 날짜, 통계 설명, 대화 유형, 탐색 버튼을 한글로 바꿨습니다. 폴더명과 비공개 반복 문구는 직접 열어 본 뒤에도 다른 장으로 이동하면 다시 가려집니다.
+
+상세 대화 분석, 비용 상세 화면, 터미널 출력과 내보내기 이미지는 영문입니다. 단어 집계는 원본 방식을 사용합니다. 영어의 `please`나 `thanks`를 세는 값으로 한국어 존댓말 사용을 판단할 수는 없습니다.
+
+앞으로 검토할 기능은 한국어 존댓말 분석, 원화 환산, 한글 공유 이미지입니다.
+
+## 개인정보 보호
+
+분석은 내 컴퓨터에서 실행하며 대화 기록을 외부로 전송하지 않습니다. 보고서에 개인 대화나 프로젝트명이 표시될 수 있으니 **로컬 주소나 보고서 HTML은 공유하지 마세요.** 캡처를 올리기 전에도 내용을 확인하세요. [데이터 접근 범위](SECURITY.md)
+
+## 출처와 라이선스
+
+Raj와 원본 기여자들이 만든 [Left on README v1.0.2](https://github.com/rajsb/left-on-readme/tree/ed01b32b2679bf316f6ef78d5f123571c373c9d3)를 바탕으로 [INFOSUM](https://github.com/info-sum)이 관리하는 비공식 한국어 포크입니다. [원본 README](README.upstream.md)에서 영문 사용법을 확인할 수 있습니다.
+
+원본의 [MIT 라이선스](LICENSE)와 [제3자 저작권 고지](THIRD_PARTY.txt)를 유지합니다. 제품명과 로고는 각 소유자에게 속합니다.

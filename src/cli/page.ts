@@ -14,11 +14,11 @@ export function page({ script, style, data, head, nonce }: Page): string {
   const json = JSON.stringify(data).replace(/</g, '\\u003c')
 
   return `<!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Left on README</title>
+<title>Left on README · AI 코딩 결산</title>
 ${head}
 <style${allowed}>${style}</style>
 </head>

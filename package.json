@@ -1,7 +1,7 @@
 {
-  "name": "left-on-readme",
-  "version": "1.0.2",
-  "description": "See how you treat your coding agents, and what they cost. Reads the chats that Claude Code, Codex and others save on your computer.",
+  "name": "left-on-readme-ko",
+  "version": "1.0.2-ko.1",
+  "description": "AI 코딩 연말 결산 한국어판 · Local coding agent year in review, in Korean",
   "keywords": [
     "claude-code",
     "codex",
@@ -16,9 +16,9 @@
     "local-first"
   ],
   "type": "module",
-  "homepage": "https://rajsb.github.io/left-on-readme/",
+  "homepage": "https://github.com/info-sum/left-on-readme-ko",
   "bin": {
-    "left-on-readme": "dist/start.js"
+    "left-on-readme-ko": "dist/start.js"
   },
   "files": [
     "dist",
@@ -37,7 +37,8 @@
     "prepack": "npm run build",
     "site": "npm run build && python3 -m http.server 8000 --bind 127.0.0.1 -d dist-site",
     "prepublishOnly": "node scripts/check-addresses.mjs",
-    "fonts": "uv run --with fonttools --with brotli fonts/build.py"
+    "fonts": "uv run --with fonttools --with brotli fonts/build.py",
+    "build:ko": "node scripts/build-ko.mjs"
   },
   "license": "MIT",
   "devDependencies": {
@@ -50,12 +51,19 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/rajsb/left-on-readme.git"
+    "url": "git+https://github.com/info-sum/left-on-readme-ko.git"
   },
   "funding": "https://buymeacoffee.com/rajkumarsb",
   "author": {
     "name": "Raj",
     "url": "https://github.com/rajsb"
   },
-  "bugs": "https://github.com/rajsb/left-on-readme/issues"
+  "bugs": "https://github.com/info-sum/left-on-readme-ko/issues",
+  "private": true,
+  "contributors": [
+    {
+      "name": "INFOSUM",
+      "url": "https://github.com/info-sum"
+    }
+  ]
 }
