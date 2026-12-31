@@ -22,7 +22,7 @@ Claude Code will show these while it works:
 ${indented(lines.map((line) => `${line}…`))}
 
 They replace the normal loading words in the terminal. We change one setting, spinnerVerbs, in ${join(root, 'settings.json')}.
-To undo it: node dist/start.js spinner off`)
+To undo it: npx info-sum/left-on-readme-ko spinner off`)
 
   if (!(await confirm('Change the setting?', isAgreed))) return console.log('Nothing changed.')
 

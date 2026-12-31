@@ -69,7 +69,7 @@ export const Challenge = () => (
       <p class="lead">
         <span id="friend-label" /> Run this to put both of you on one card.
       </p>
-      <Command text="npx left-on-readme vs" id="friend-command" />
+      <Command text="npx info-sum/left-on-readme-ko vs" id="friend-command" />
       <p class="small">
         The numbers on the card are inside the link. This website doesn’t receive or store them.
       </p>

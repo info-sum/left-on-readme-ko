@@ -1,6 +1,6 @@
 {
   "name": "left-on-readme-ko",
-  "version": "1.0.2-ko.1",
+  "version": "1.0.2-ko.2",
   "description": "AI 코딩 연말 결산 한국어판 · Local coding agent year in review, in Korean",
   "keywords": [
     "claude-code",
@@ -34,9 +34,7 @@
     "format": "biome check --write",
     "test": "vitest run",
     "check": "npm run types && npm run lint && npm test",
-    "prepack": "npm run build",
     "site": "npm run build && python3 -m http.server 8000 --bind 127.0.0.1 -d dist-site",
-    "prepublishOnly": "node scripts/check-addresses.mjs",
     "fonts": "uv run --with fonttools --with brotli fonts/build.py",
     "build:ko": "node scripts/build-ko.mjs"
   },

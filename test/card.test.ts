@@ -103,7 +103,7 @@ test('no card, link, or description contains private text', () => {
 
 test.each(TYPE_NAMES)('the card of "%s" works with almost no data', (type) => {
   const text = textOfCard(factsOfOneChat(type))
-  expect(text).toContain('npx left-on-readme')
+  expect(text).toContain('npx info-sum/left-on-readme-ko')
   expect(text).not.toMatch(BROKEN_OR_ZERO)
 })
 
@@ -117,7 +117,7 @@ test.each(TYPE_NAMES)('every scene of the story of "%s" works, and has no privat
       }
     }
 
-    expect(textOfScene(facts, last, 9)).toContain('npx left-on-readme')
+    expect(textOfScene(facts, last, 9)).toContain('npx info-sum/left-on-readme-ko')
   }
 })
 
@@ -148,7 +148,7 @@ test.each(TYPE_NAMES)('the caption of "%s" fits in a post and has no private tex
   vi.stubGlobal('SITE', 'https://example.com/')
 
   const text = captionOf(recapReel({ ...PRIVATE_FACTS, type }))
-  expect(text).toContain('npx left-on-readme')
+  expect(text).toContain('npx info-sum/left-on-readme-ko')
   expect(text).not.toMatch(BROKEN)
   expect(text.length).toBeLessThan(280)
 })

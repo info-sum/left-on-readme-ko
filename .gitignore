@@ -1,5 +1,12 @@
 node_modules/
-dist/
+# Track only the prebuilt runtime needed by npx.
+/dist/*
+!/dist/start.js
+!/dist/cli.js
+!/dist/assets/
+/dist/assets/*
+!/dist/assets/chat.js
+!/dist/assets/chat.css
 dist-site/
 private/
 __pycache__/

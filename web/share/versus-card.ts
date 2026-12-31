@@ -36,7 +36,7 @@ export function drawVersus(ctx: Ctx, you: CardFacts, friend: CardFacts) {
 
   for (const [i, round] of rounds.entries()) drawRound(ctx, round, firstRow + i * rowHeight)
 
-  drawText(ctx, COMMAND, W / 2, H - 34, { ...CENTER, size: 38, weight: 700 })
+  drawText(ctx, COMMAND, W / 2, H - 34, { ...CENTER, size: 38, weight: 700, width: W - 100 })
 }
 
 const verdictFromYou = (rounds: Round[]) =>

@@ -50,7 +50,7 @@ export function drawCard(ctx: Ctx, facts: CardFacts) {
   const rest = otherFacts(facts)
   if (rest) drawText(ctx, rest, LEFT, y + 6, { size: 40, weight: 500, color: ink, width: WIDE })
 
-  drawText(ctx, COMMAND, W / 2, H - 56, { ...center, size: 44, weight: 700 })
+  drawText(ctx, COMMAND, W / 2, H - 56, { ...center, size: 44, weight: 700, width: WIDE })
 }
 
 function introduction({ type, agent }: CardFacts): string {
