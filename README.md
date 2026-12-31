@@ -2,7 +2,17 @@
 
 올해 코딩 AI에 가장 많이 보낸 말은 뭘까요? 내 컴퓨터에 남아 있는 대화를 읽고 **사용한 날, 자주 보낸 문구, 가장 바빴던 하루, API 요금으로 환산한 예상 비용**을 한글로 보여줍니다.
 
-[원본 프로젝트](https://github.com/rajsb/left-on-readme) · [설치 및 실행](#설치-및-실행) · [집계 방식](docs/how-it-counts.md) · [MIT 라이선스](LICENSE)
+## 한 줄로 바로 실행
+
+macOS와 Linux에서 [Node.js 24 LTS](https://nodejs.org/)와 Git이 설치돼 있다면 터미널에 아래 한 줄을 붙여 넣으세요. 저장소를 직접 복제하거나 빌드할 필요가 없습니다.
+
+```sh
+npx -y --allow-git=root info-sum/left-on-readme-ko
+```
+
+첫 실행 시 GitHub에서 한국어판을 내려받고 내 컴퓨터에 저장된 코딩 AI 기록을 읽습니다. 브라우저에서 올해 결산이 열리면 화살표 키나 **다음** 버튼으로 넘겨 보세요. 종료는 터미널에서 `Ctrl+C`입니다.
+
+[계속 사용할 때 설치 방법](#설치-및-실행) · [원본 프로젝트](https://github.com/rajsb/left-on-readme) · [집계 방식](docs/how-it-counts.md) · [MIT 라이선스](LICENSE)
 
 <p align="center">
   <img src="assets/ko-demo-days.jpg" width="32%" alt="예시: 사용한 날 260일과 연간 달력">
@@ -14,7 +24,26 @@
 
 ## 설치 및 실행
 
-macOS 또는 Linux에서 [Node.js 24 LTS](https://nodejs.org/)와 Git을 설치한 뒤 터미널에서 실행하세요. Windows 네이티브 환경은 아직 지원하지 않습니다.
+자주 쓴다면 아래 명령으로 한 번만 설치하세요. 이미 설치했다면 같은 명령으로 업데이트할 수 있습니다.
+
+```sh
+npm install -g --allow-git=root info-sum/left-on-readme-ko
+```
+
+설치 후에는 원하는 폴더에서 실행하세요.
+
+```sh
+left-on-readme-ko
+```
+
+- 특정 연도 결산: `left-on-readme-ko --year 2026`
+- 브라우저를 열지 않고 통계만 출력: `left-on-readme-ko --json`
+- 제거: `npm uninstall -g left-on-readme-ko`
+
+한국어판은 npm 레지스트리가 아닌 이 GitHub 저장소에서 받습니다. `--allow-git=root`는 해당 명령에서 직접 지정한 Git 패키지를 허용하는 npm 옵션입니다. 전역 설정을 바꾸거나 관리자 권한을 요청하지 않습니다. npm 11에서는 `npx -y info-sum/left-on-readme-ko`도 됩니다. `npx left-on-readme`는 영문 원본입니다. Windows 네이티브 환경은 지원하지 않습니다.
+
+<details>
+<summary>소스에서 직접 빌드하기</summary>
 
 ```sh
 git clone https://github.com/info-sum/left-on-readme-ko.git
@@ -24,9 +53,8 @@ npm run build:ko
 node dist/start.js --year 2026
 ```
 
-브라우저에서 연말 결산이 열립니다. 화살표 키나 **다음** 버튼으로 넘겨 보세요. 연도를 바꾸려면 `2026`을 원하는 연도로 바꾸면 됩니다. 실행을 끝내려면 터미널에서 `Ctrl+C`를 누르세요.
-
-다시 볼 때는 저장소 폴더에서 마지막 명령만 실행하면 됩니다. `npx left-on-readme`는 **영문 원본**을 실행합니다. 이 한국어판은 npm에 배포하지 않았습니다.
+실행용 파일은 `dist/`에 들어 있습니다. 소스를 수정했다면 `npm run build:ko`로 다시 빌드하고 `npm run check`로 검사하세요.
+</details>
 
 <details>
 <summary>내 기록을 읽지 않고 예시 화면부터 보기</summary>
